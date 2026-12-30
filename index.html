@@ -46,7 +46,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
 .report-section{margin:12px 0}
 .photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:flex-start}
 .photo-grid.centered{justify-content:center}
-.photo-grid img{width:calc(50% - 4px);height:155px;object-fit:contain;border:1px solid #d1d5d8;border-radius:3px;background:#fff}
+.photo-grid img{width:calc(33.333% - 6px);height:105px;object-fit:contain;border:1px solid #d1d5d8;border-radius:3px;background:#fff}
 .report-item{padding:9px 0 12px;margin:9px 0;border-bottom:1px solid #d7dadd;break-inside:avoid;page-break-inside:avoid}
 .report-item h4{margin:0 0 6px;font-size:13px;color:#17191b}
 .report-item p{font-size:12px;margin:8px 0 4px}
@@ -54,6 +54,8 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
 .report-section h3{font-size:13px;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid #cfd3d6}
 .results-page{break-before:page;page-break-before:always;padding-top:0}
 .results-page .section-tab{margin-top:0}
+.results-sheet{padding:0;margin:0}
+.results-sheet+.results-sheet{break-before:page;page-break-before:always}
 .report-footer{height:28px;margin-top:22px;background:linear-gradient(176deg,transparent 0 25%,#aeb4ba 26% 42%,var(--red) 43% 75%,#25292d 76%);opacity:.95}
 .empty{color:#718096;font-style:italic;font-size:12px}
 @media(max-width:520px){main{padding:0 8px}.brand-banner{min-height:90px}.kcic-word{font-size:22px}.whoosh-word{font-size:21px}.meta td{font-size:11px}.photo-grid img{height:125px}}
@@ -71,8 +73,12 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
  .results-page{display:block!important;break-before:page!important;page-break-before:always!important;margin:0!important;padding:0!important}
  .results-page>.section-tab:first-child{margin-top:0!important}
  .photo-grid{gap:6px}
- .photo-grid img{width:calc(50% - 3px);height:65mm;max-height:65mm;object-fit:contain;border:1px solid #d1d5d8;border-radius:2px}
- .report-item{break-inside:avoid;page-break-inside:avoid}
+ .photo-grid img{width:calc(33.333% - 4px);height:25mm;max-height:25mm;object-fit:contain;border:1px solid #d1d5d8;border-radius:2px}
+ .report-item{break-inside:avoid;page-break-inside:avoid;padding:5px 0 7px;margin:5px 0}
+ .report-item h4{font-size:11px;margin-bottom:3px}
+ .report-item p{font-size:10px;margin:4px 0 2px}
+ .report-item .result-text{font-size:10px;line-height:1.25}
+ .results-sheet .section-tab{margin-bottom:5px}
  .report-footer{break-inside:avoid}
 }
 </style>
@@ -97,6 +103,12 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
 <div class="help">Pilih foto dari galeri atau ambil foto langsung menggunakan kamera HP.</div>
 <label>Agenda</label><input id="agenda" type="text" placeholder="Agenda kegiatan pemeriksaan">
 <label>Hari/Tanggal</label><input id="tanggal" type="date">
+<label>Waktu</label>
+<select id="waktu" style="width:100%;padding:11px;border:1px solid #bdc4ca;border-radius:6px;background:#fff;font:inherit">
+ <option value="">Pilih jenis waktu</option>
+ <option value="Window Time">Window Time</option>
+ <option value="Non Window Time">Non Window Time</option>
+</select>
 <label>Lokasi</label><input id="lokasi" type="text" placeholder="Lokasi pemeriksaan">
 <label>Personil Bertugas</label><textarea id="personil" placeholder="Nama personil, jabatan, atau pembagian tugas"></textarea>
 <label>Item Pemeriksaan</label><textarea id="daftarItem" placeholder="Tuliskan item/objek yang akan diperiksa"></textarea>
@@ -178,20 +190,26 @@ async function buatPreview(){
  <table class="meta">
  <tr><td>Agenda</td><td>${esc(document.getElementById('agenda').value||'-')}</td></tr>
  <tr><td>Hari/Tanggal</td><td>${esc(tanggalID(document.getElementById('tanggal').value))}</td></tr>
+ <tr><td>Waktu</td><td>${esc(document.getElementById('waktu').value||'-')}</td></tr>
  <tr><td>Lokasi</td><td>${esc(document.getElementById('lokasi').value||'-')}</td></tr>
  <tr><td>Personil Bertugas</td><td>${esc(document.getElementById('personil').value||'-').replace(/\n/g,'<br>')}</td></tr>
  <tr><td>Item Pemeriksaan</td><td>${esc(document.getElementById('daftarItem').value||'-').replace(/\n/g,'<br>')}</td></tr>
  </table>
  <div class="report-footer"></div></div>
- <div class="report-page results-page"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
+ <div class="report-page results-page">`;
  const items=[...document.querySelectorAll('.item')];
- if(!items.length)out+='<p class="empty">Belum ada item pemeriksaan.</p>';
+ if(!items.length)out+='<div class="results-sheet"><div class="section-tab"><span>Hasil Pemeriksaan</span></div><p class="empty">Belum ada item pemeriksaan.</p></div>';
  for(let i=0;i<items.length;i++){
+  if(i%3===0)out+=`<div class="results-sheet"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
   const el=items[i],hasil=el.querySelector('.hasil-item').value.trim();
   const photos=[...el.querySelectorAll('.foto-item')].flatMap(input=>[...input.files]);
   out+=`<div class="report-item"><h4>Hasil Pemeriksaan ${i+1}</h4><div class="result-text">${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${await fotoHTML(photos)}</div>`;
+  if(i%3===2 || i===items.length-1){
+   if(i===items.length-1)out+=`<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div>`;
+   out+='</div>';
+  }
  }
- out+=`<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div><div class="report-footer"></div></div>`;
+ out+='</div>';
  document.getElementById('preview').innerHTML=out;
 }
 async function cetakPDF(){
@@ -207,7 +225,7 @@ async function cetakPDF(){
 }
 function resetForm(){
  if(!confirm('Hapus seluruh data yang sudah diisi?'))return;
- document.querySelectorAll('input[type=text],input[type=date],textarea').forEach(x=>x.value='');
+ document.querySelectorAll('input[type=text],input[type=date],textarea,select').forEach(x=>x.value='');
  document.querySelectorAll('input[type=file]').forEach(x=>x.value='');
  document.getElementById('items').innerHTML='';itemCounter=0;
  document.getElementById('preview').innerHTML='<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';tambahItem();
