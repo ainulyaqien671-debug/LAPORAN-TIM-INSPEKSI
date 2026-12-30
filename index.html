@@ -38,21 +38,20 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 .report-title{text-align:center;padding:14px 10px 10px;border-bottom:3px solid var(--red);margin:0 0 12px}
 .report-title h2{font-size:20px;letter-spacing:.2px;margin:0 0 4px;color:#111}
 .report-title strong{font-size:14px}
-.section-tab{display:flex;align-items:center;gap:12px;margin:10px 0 8px;min-height:30px;background:linear-gradient(90deg,#e7e9eb,#f7f8f9);border-bottom:1px solid #d5d8da}
+.section-tab{display:flex;align-items:center;gap:12px;margin:10px 0 8px;min-height:30px;background:linear-gradient(90deg,#e7e9eb,#f7f8f9);border-bottom:1px solid #d5d8da;flex:0 0 auto}
 .section-tab span{display:inline-block;background:var(--red);color:white;font-weight:700;font-size:13px;padding:6px 14px;min-width:195px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
 .section-tab:after{content:"";height:20px;width:28px;background:var(--red);transform:skewX(-35deg);margin-left:-10px}
 .meta{width:100%;border-collapse:collapse;margin:10px 0 14px}
 .meta td{border:1px solid #bfc4c8;padding:7px 9px;font-size:12px;vertical-align:top;line-height:1.35}
 .meta td:first-child{width:28%;font-weight:700;background:#f1f2f3}
 
-/* Grid Foto Lebih Besar & Presisi */
+/* Grid Foto */
 .photo-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
-  margin-top:7px;
+  margin-top:6px;
   width:100%;
-  align-items:stretch;
 }
 .photo-grid.cols-1{grid-template-columns:minmax(0,65%);justify-content:center}
 .photo-grid.cols-2{grid-template-columns:repeat(2,1fr)}
@@ -67,33 +66,29 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   justify-content:center;
   aspect-ratio:4 / 3;
 }
-.photo-box img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-}
-.briefing-grid .photo-box{
-  aspect-ratio:16 / 10;
-}
+.photo-box img{width:100%;height:100%;object-fit:contain;display:block}
+.briefing-grid .photo-box{aspect-ratio:16 / 10}
 
 .report-item{
-  padding:9px 0 12px;
-  margin:4px 0 10px;
+  padding:8px 0 10px;
+  margin:4px 0 8px;
   border-bottom:1.5px solid #d7dadd;
+  display:flex;
+  flex-direction:column;
   break-inside:avoid;
   page-break-inside:avoid;
 }
 .report-item:last-of-type{border-bottom:0}
-.report-item h4{margin:0 0 5px;font-size:13.5px;color:#17191b}
-.report-item p{font-size:12px;margin:7px 0 3px}
-.report-item .result-text{font-size:12px;line-height:1.45}
+.report-item h4{margin:0 0 4px;font-size:13.5px;color:#17191b;flex:0 0 auto}
+.report-item p{font-size:12px;margin:5px 0 2px;flex:0 0 auto}
+.report-item .result-text{font-size:12px;line-height:1.4;flex:0 0 auto}
 .report-section{margin:12px 0 0;padding-top:8px;border-top:1px solid #cfd3d6;break-inside:avoid;page-break-inside:avoid}
 .report-section h3{font-size:13px;margin:0 0 6px}
 .results-page{break-before:page;page-break-before:always}
-.results-sheet{display:flex;flex-direction:column;justify-content:flex-start;padding:0;margin:0}
+.results-sheet{display:flex;flex-direction:column;padding:0;margin:0}
 .results-sheet+.results-sheet{break-before:page;page-break-before:always;margin-top:22px;padding-top:16px;border-top:2px dashed #d5d8da}
-.report-footer{height:22px;margin-top:14px;background:linear-gradient(176deg,transparent 0 25%,#aeb4ba 26% 42%,var(--red) 43% 75%,#25292d 76%);opacity:.95}
+.notes-sheet{break-before:page;page-break-before:always;padding-top:14px}
+.report-footer{height:22px;margin-top:12px;background:linear-gradient(176deg,transparent 0 25%,#aeb4ba 26% 42%,var(--red) 43% 75%,#25292d 76%);opacity:.95;flex:0 0 auto}
 .empty{color:#718096;font-style:italic;font-size:12px}
 
 @media(max-width:560px){
@@ -103,10 +98,10 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   .photo-grid.cols-1{grid-template-columns:1fr}
 }
 
-/* PENGATURAN CETAK A4 PRESISI (MAKS. 2 HASIL / LEMBAR) */
+/* PENGATURAN CETAK A4: SELALU 2 HASIL PEMERIKSAAN PER LEMBAR */
 @page{
   size:A4 portrait;
-  margin:10mm 11mm 10mm 11mm;
+  margin:10.5mm 11mm 10.5mm 11mm;
 }
 @media print{
   html,body{
@@ -124,42 +119,73 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   #preview{display:block;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;overflow:visible!important}
   .brand-banner{min-height:24mm;break-inside:avoid;page-break-inside:avoid}
   .report-title{break-after:avoid;page-break-after:avoid}
-  .section-tab{break-after:avoid;page-break-after:avoid;margin:4mm 0 3.5mm}
+  .section-tab{break-after:avoid;page-break-after:avoid;margin:0 0 2.5mm!important}
   .meta{break-inside:avoid;page-break-inside:avoid;margin:4mm 0 4mm}
   .meta td{padding:2.4mm 3mm;font-size:9.5pt}
-  .results-page{display:block!important;break-before:page!important;page-break-before:always!important}
-  .results-sheet{margin:0!important;padding:0!important;border:0!important;min-height:auto}
-  .results-sheet+.results-sheet{break-before:page!important;page-break-before:always!important;margin-top:0!important;padding-top:0!important;border-top:0!important}
-  .results-sheet>.section-tab:first-child{margin-top:0!important}
+
+  .results-page{
+    display:block!important;
+    break-before:page!important;
+    page-break-before:always!important;
+  }
+  /* Tinggi pas 1 lembar A4 (297mm - 21mm margin = 276mm) */
+  .results-sheet{
+    display:flex!important;
+    flex-direction:column!important;
+    height:276mm!important;
+    max-height:276mm!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    overflow:hidden!important;
+    break-after:page!important;
+    page-break-after:always!important;
+  }
+  .results-sheet:last-child{
+    break-after:auto!important;
+    page-break-after:auto!important;
+  }
+  .results-sheet+.results-sheet{margin-top:0!important;padding-top:0!important;border-top:0!important}
+
   .report-item{
-    break-inside:avoid;
-    page-break-inside:avoid;
-    padding:3mm 0 4mm;
-    margin:0 0 3mm;
-    border-bottom:0.4mm solid #d1d5d8;
+    flex:1 1 0!important;
+    min-height:0!important;
+    padding:1.8mm 0 2.4mm!important;
+    margin:0 0 1.8mm!important;
+    border-bottom:0.4mm solid #d1d5d8!important;
+    overflow:hidden!important;
   }
-  .report-item h4{font-size:11pt;margin:0 0 1.5mm}
-  .report-item p{font-size:9.5pt;margin:2.5mm 0 1.2mm}
-  .report-item .result-text{font-size:9.5pt;line-height:1.38}
+  .report-item:last-of-type{border-bottom:0!important;margin-bottom:0!important}
+  .report-item h4{font-size:10.5pt;margin:0 0 1mm}
+  .report-item .result-text{font-size:9pt;line-height:1.3;max-height:14mm;overflow:hidden}
+  .report-item p{font-size:8.8pt;margin:1.5mm 0 1mm}
+
   .photo-grid{
-    gap:3mm;
-    margin-top:2mm;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    gap:2mm!important;
+    margin-top:1mm!important;
     grid-template-columns:repeat(3,1fr)!important;
+    grid-auto-rows:minmax(0,1fr)!important;
+    align-content:stretch!important;
   }
-  .photo-grid.cols-1{grid-template-columns:125mm!important;justify-content:center}
+  .photo-grid.cols-1{grid-template-columns:120mm!important;justify-content:center}
   .photo-grid.cols-2{grid-template-columns:repeat(2,1fr)!important}
   .photo-box{
     border:0.35mm solid #bfc4c8;
-    border-radius:1.2mm;
-    height:66mm;
-    max-height:70mm;
+    border-radius:1mm;
+    height:100%!important;
+    min-height:0!important;
     aspect-ratio:auto!important;
   }
-  .photo-grid.dense .photo-box{height:52mm;max-height:56mm}
-  .briefing-grid .photo-box{height:60mm;max-height:64mm}
-  .report-section{margin-top:3.5mm;padding-top:2.5mm}
-  .report-section h3{font-size:10.5pt;margin-bottom:1.5mm}
-  .report-footer{height:5.5mm;margin-top:5mm;break-inside:avoid}
+  .briefing-grid{grid-auto-rows:58mm!important}
+  .notes-sheet{
+    break-before:page!important;
+    page-break-before:always!important;
+    padding-top:0!important;
+  }
+  .report-section{border-top:0!important;margin-top:0!important}
+  .report-footer{height:5mm;margin-top:2.5mm!important;break-inside:avoid}
 }
 </style>
 </head>
@@ -201,7 +227,7 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 <h2>Hasil Pemeriksaan</h2>
 <div id="items"></div>
 <button class="secondary" type="button" onclick="tambahItem()">+ Tambah Hasil Pemeriksaan</button>
-<div class="help">Setiap hasil pemeriksaan mendukung foto tidak terbatas dan otomatis tertata maksimal 2 hasil per halaman cetak A4.</div>
+<div class="help">Setiap hasil pemeriksaan mendukung foto tidak terbatas dan selalu dicetak 2 hasil per lembar A4.</div>
 </section>
 
 <section class="panel">
@@ -273,7 +299,6 @@ async function compressImage(file){
   return task;
 }
 
-// Briefing photo handlers
 function addBriefingFiles(fileList){
   for (const f of fileList) briefingPhotos.push(f);
   renderBriefingThumbs();
@@ -294,16 +319,9 @@ function renderBriefingThumbs(){
     box.appendChild(wrap);
   });
 }
-document.getElementById('briefingGallery').addEventListener('change', e => {
-  addBriefingFiles(e.target.files);
-  e.target.value = '';
-});
-document.getElementById('briefingCamera').addEventListener('change', e => {
-  addBriefingFiles(e.target.files);
-  e.target.value = '';
-});
+document.getElementById('briefingGallery').addEventListener('change', e => { addBriefingFiles(e.target.files); e.target.value = ''; });
+document.getElementById('briefingCamera').addEventListener('change', e => { addBriefingFiles(e.target.files); e.target.value = ''; });
 
-// Item photo handlers
 function addItemFiles(id, fileList){
   if (!itemPhotos.has(id)) itemPhotos.set(id, []);
   const arr = itemPhotos.get(id);
@@ -359,14 +377,8 @@ function tambahItem(){
   `;
   document.getElementById('items').appendChild(wrap);
 
-  wrap.querySelector('#gal-' + id).addEventListener('change', e => {
-    addItemFiles(id, e.target.files);
-    e.target.value = '';
-  });
-  wrap.querySelector('#cam-' + id).addEventListener('change', e => {
-    addItemFiles(id, e.target.files);
-    e.target.value = '';
-  });
+  wrap.querySelector('#gal-' + id).addEventListener('change', e => { addItemFiles(id, e.target.files); e.target.value = ''; });
+  wrap.querySelector('#cam-' + id).addEventListener('change', e => { addItemFiles(id, e.target.files); e.target.value = ''; });
 }
 
 function hapusItem(id){
@@ -380,8 +392,7 @@ async function fotoHTML(files, extraClass = ''){
   if (!imgs.length) return '<p class="empty">Tidak ada dokumentasi foto.</p>';
 
   const colClass = imgs.length === 1 ? 'cols-1' : (imgs.length === 2 ? 'cols-2' : '');
-  const denseClass = imgs.length > 3 ? 'dense' : '';
-  return `<div class="photo-grid ${colClass} ${denseClass} ${extraClass}">` +
+  return `<div class="photo-grid ${colClass} ${extraClass}">` +
     imgs.map(src => `<div class="photo-box"><img src="${src}" alt="Dokumentasi pemeriksaan" loading="eager"></div>`).join('') +
     `</div>`;
 }
@@ -395,6 +406,7 @@ function tanggalID(value){
 async function buatPreview(){
   const judul = document.getElementById('judulTim').value.trim();
   const briefing = await fotoHTML(briefingPhotos, 'briefing-grid centered');
+  const catatanText = document.getElementById('catatan').value.trim();
 
   let out = `<div class="report-page">
     <div class="brand-banner"><div class="red-swoosh"></div></div>
@@ -421,7 +433,6 @@ async function buatPreview(){
     out += `<div class="results-sheet">
       <div class="section-tab"><span>Hasil Pemeriksaan</span></div>
       <p class="empty">Belum ada item pemeriksaan.</p>
-      <div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value || '-').replace(/\n/g,'<br>')}</div></div>
       <div class="report-footer"></div>
     </div>`;
   } else {
@@ -442,13 +453,19 @@ async function buatPreview(){
       </div>`;
 
       if (i % 2 === 1 || i === items.length - 1) {
-        if (i === items.length - 1) {
-          out += `<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value || '-').replace(/\n/g,'<br>')}</div></div>`;
-        }
         out += `<div class="report-footer"></div></div>`;
       }
     }
   }
+
+  if (catatanText) {
+    out += `<div class="results-sheet notes-sheet">
+      <div class="section-tab"><span>Catatan</span></div>
+      <div class="report-section"><div class="result-text">${esc(catatanText).replace(/\n/g,'<br>')}</div></div>
+      <div class="report-footer"></div>
+    </div>`;
+  }
+
   out += `</div>`;
   document.getElementById('preview').innerHTML = out;
 }
