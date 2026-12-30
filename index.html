@@ -1,71 +1,178 @@
 <!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101820"><title>Tamiya Mini 4WD Race Simulator</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>Mini 4WD 3D Garage & Race</title>
 <style>
-:root{--bg:#101820;--panel:#1b2833;--red:#ed334e;--gold:#f4bd50;--line:#344653;--text:#f4f7fa;--muted:#aab8c4}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101820,#172632 55%,#101820);color:var(--text);font-family:system-ui,Arial,sans-serif}
-header{padding:18px 16px 14px;text-align:center;background:linear-gradient(120deg,#101820,#293b48);border-bottom:3px solid var(--red)}
-.kicker{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:800}h1{font-size:23px;margin:5px 0 3px}header p{margin:0;color:#c4d0d8;font-size:12px}
-main{max-width:920px;margin:auto;padding:12px}.panel{background:linear-gradient(145deg,#1d2c37,#17232d);border:1px solid var(--line);border-radius:15px;padding:13px;margin:11px 0;box-shadow:0 8px 25px #0003}
-h2{font-size:15px;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
-label{display:block;font-size:12px;font-weight:700;color:#d8e1e7;margin:9px 0 5px}
-select,input[type=range]{width:100%}select{padding:11px;border-radius:9px;background:#0f1921;color:white;border:1px solid #4b606e;font-size:14px}
-button{border:0;border-radius:10px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer}.primary{background:var(--red);color:white}.secondary{background:#344957;color:#fff}.gold{background:var(--gold);color:#18212a}
-.stage{background:#0c141a;border-radius:13px;overflow:hidden;border:1px solid #465865}canvas{display:block;width:100%;height:auto;touch-action:manipulation}
-.status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.stat{background:#0f1921;border:1px solid #344653;border-radius:9px;padding:9px 11px;flex:1;min-width:90px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:18px}
-.controls{display:flex;gap:8px;margin-top:11px}.controls button{flex:1}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#263b49;color:#dbe6ed;font-size:10px;font-weight:800}
-.tune{background:#0f1921;border:1px solid #344653;border-radius:10px;padding:10px;margin-top:8px}input[type=range]{accent-color:var(--red)}.tune-line{display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.note{color:var(--muted);font-size:11px;line-height:1.5}.leader{width:100%;border-collapse:collapse;font-size:12px}.leader th,.leader td{padding:9px 7px;border-bottom:1px solid #344653;text-align:left}.leader th{color:var(--muted)}.tag{font-size:10px;padding:3px 6px;border-radius:5px;background:#344957}
-footer{text-align:center;color:#8495a2;font-size:10px;padding:14px}
-@media(min-width:700px){.two{display:grid;grid-template-columns:1.35fr .85fr;gap:12px;align-items:start}.two .panel{margin:11px 0}}
-</style></head><body>
-<header><div class="kicker">MINI 4WD • RACE LAB</div><h1>TAMIYA RACE SIMULATOR</h1><p>Simulator balap Mini 4WD • B-MAX & Damper / Open Class</p></header>
+:root{--bg:#101820;--panel:#1b2833;--panel2:#0e1921;--line:#354b59;--red:#ed334e;--gold:#f4bd50;--text:#f4f7fa;--muted:#aab8c4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101820,#1c2c37 60%,#101820);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{padding:16px 14px 13px;text-align:center;background:linear-gradient(110deg,#101820,#2a3d49);border-bottom:3px solid var(--red)}
+.kicker{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:900}h1{font-size:22px;margin:4px 0}header p{margin:0;color:#c1ccd4;font-size:11px}
+main{max-width:1100px;margin:auto;padding:10px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 8px}.tab{white-space:nowrap;background:#263946;color:#dce6ec}.tab.active{background:var(--red);color:white}
+.panel{background:linear-gradient(145deg,#1d2c37,#17232d);border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;box-shadow:0 8px 24px #0003}
+h2{font-size:15px;margin:0 0 10px}.muted,.hint{color:var(--muted);font-size:11px;line-height:1.5}
+.viewer{position:relative;background:radial-gradient(ellipse at 50% 35%,#304653,#0a1218 78%);border:1px solid #526674;border-radius:12px;overflow:hidden;min-height:300px}
+#view3d{display:block;width:100%;height:340px;touch-action:none}
+.viewtag{position:absolute;top:9px;left:9px;background:#071018c9;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:800}
+.viewhelp{position:absolute;bottom:8px;right:9px;background:#071018b8;padding:5px 8px;border-radius:6px;color:#d1dbe1;font-size:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field label{display:block;font-size:11px;font-weight:750;color:#d8e1e7;margin:7px 0 4px}
+select,input[type=color]{width:100%;padding:10px;border-radius:8px;background:#0e1921;color:white;border:1px solid #4b606e;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--red)}.rangehead{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:700}
+button{border:0;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:850;cursor:pointer}.primary{background:var(--red);color:white}.secondary{background:#354b59;color:white}.gold{background:var(--gold);color:#19232b}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1;min-width:95px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.stat{background:#0e1921;border:1px solid var(--line);border-radius:8px;padding:8px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:17px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.part{background:#0e1921;border:1px solid #354b59;border-radius:9px;padding:8px}.part label{font-size:11px;font-weight:800;display:block;margin-bottom:4px}
+.hidden{display:none!important}.wide{grid-column:1/-1}
+.scorebar{height:8px;border-radius:9px;background:#091219;overflow:hidden;margin:7px 0}.scorebar span{display:block;height:100%;background:linear-gradient(90deg,#e7a83e,#ed334e);width:50%}
+table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:8px 5px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{text-align:center;color:#80919d;font-size:10px;padding:15px}
+@media(min-width:760px){.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:10px;align-items:start}.layout .panel{margin:9px 0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}#view3d{height:480px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">MINI 4WD • 3D GARAGE LAB</div><h1>TAMIYA 3D GARAGE & RACE</h1><p>Rakit mobil • pilih mesin dan part • uji di lintasan 3D</p></header>
 <main>
-<section class="panel"><div class="row">
-<div><label for="classMode">Kategori Balapan</label><select id="classMode"><option value="bmax">B-MAX</option><option value="damper">Damper / Open Class</option></select></div>
-<div><label for="trackMode">Lintasan</label><select id="trackMode"><option value="technical">Technical Circuit</option><option value="speed">Speed Oval</option><option value="mixed">Mixed Circuit</option></select></div>
-<div><label for="lapsInput">Target Lap</label><select id="lapsInput"><option>3</option><option selected>5</option><option>10</option></select></div>
-</div><div class="note" id="classNote">B-MAX: simulasi setup seimbang untuk kelas B-MAX.</div></section>
-<div class="two">
-<section class="panel"><h2>Lintasan Balap <span class="pill">3 LANE</span></h2><div class="stage"><canvas id="race" width="900" height="590"></canvas></div>
-<div class="status"><div class="stat"><small>STATUS</small><strong id="status">SIAP</strong></div><div class="stat"><small>LAP KAMU</small><strong id="lap">0 / 5</strong></div><div class="stat"><small>KECEPATAN</small><strong id="speed">0 km/j</strong></div></div>
-<div class="controls"><button class="primary" id="start">▶ MULAI</button><button class="secondary" id="pause">Ⅱ JEDA</button><button class="gold" id="reset">↻ ULANG</button></div>
-<p class="note">Simulasi animasi untuk hiburan dan perbandingan setup. Hasil bukan pengukuran performa mobil Tamiya nyata.</p></section>
-<section class="panel"><h2>Setting Mobil Kamu</h2><div class="row">
-<div><label for="carName">Nama Mobil</label><select id="carName"><option>Red Comet</option><option>Blue Falcon</option><option>Black Shadow</option><option>White Storm</option><option>Green Viper</option></select></div>
-<div><label for="motor">Motor</label><select id="motor"><option value="1">Rev-Tuned</option><option value="1.08">Torque-Tuned</option><option value="1.16" selected>Atomic-Tuned</option><option value="1.25">Light-Dash</option><option value="1.34">Power-Dash</option></select></div></div>
-<div class="tune"><div class="tune-line"><label for="gear">Rasio Gear</label><b id="gearVal">4:1</b></div><input id="gear" type="range" min="0" max="2" step="1" value="1"><div class="note">Pilihan simulasi: 3.5:1 • 4:1 • 5:1</div></div>
-<div class="tune"><div class="tune-line"><label for="roller">Roller / Stabilitas</label><b id="rollerVal">70%</b></div><input id="roller" type="range" min="20" max="100" value="70"></div>
-<div class="tune"><div class="tune-line"><label for="damper">Damper / Mass Damper</label><b id="damperVal">50%</b></div><input id="damper" type="range" min="0" max="100" value="50"></div>
-<div class="tune"><div class="tune-line"><label for="weight">Bobot Mobil</label><b id="weightVal">35 g</b></div><input id="weight" type="range" min="20" max="60" value="35"></div>
-<div class="tune"><div class="tune-line"><label for="battery">Kondisi Baterai</label><b id="batteryVal">90%</b></div><input id="battery" type="range" min="50" max="100" value="90"></div>
-<div class="tune"><div class="tune-line"><b>Estimasi performa</b><strong id="rating" style="color:var(--gold)">—</strong></div><p class="note" id="advice">Atur komponen lalu mulai balapan.</p></div>
-</section></div>
-<section class="panel"><h2>Posisi Balapan</h2><table class="leader"><thead><tr><th>Pos</th><th>Mobil</th><th>Lap</th><th>Status</th></tr></thead><tbody id="leaderboard"></tbody></table></section>
-<section class="panel"><h2>Catatan Kelas</h2><p class="note"><b>B-MAX:</b> kelas dengan batasan modifikasi tertentu yang mengikuti regulasi penyelenggara. <b>Damper / Open Class:</b> istilah setup terbuka dalam simulator ini. Peraturan nyata dapat berbeda antar event dan komunitas. Periksa regulasi lomba sebelum merakit mobil.</p></section>
-</main><footer>TAMIYA RACE SIMULATOR • MINI 4WD</footer>
+<div class="tabs">
+<button class="tab active" data-tab="garage">🔧 GARASI 3D</button>
+<button class="tab" data-tab="raceTab">🏁 BALAPAN</button>
+<button class="tab" data-tab="guide">📘 PANDUAN</button>
+</div>
+<div id="garage" class="tabpage">
+ <div class="layout">
+  <section class="panel">
+   <h2>Preview Mobil 3D</h2>
+   <div class="viewer"><canvas id="view3d"></canvas><div class="viewtag" id="viewtag">3D • GARASI</div><div class="viewhelp">Geser untuk memutar • cubit untuk zoom</div></div>
+   <div class="actions" style="margin-top:9px"><button class="secondary" id="resetCamera">↻ Reset Kamera</button><button class="gold" id="randomPaint">🎨 Warna Acak</button></div>
+   <div class="stats">
+    <div class="stat"><small>POWER</small><b id="powerStat">—</b></div><div class="stat"><small>STABILITAS</small><b id="stabilityStat">—</b></div><div class="stat"><small>BOBOT</small><b id="weightStat">—</b></div>
+   </div>
+   <div class="scorebar"><span id="scorebar"></span></div><div class="hint" id="buildAdvice">Pilih komponen untuk melihat estimasi setup.</div>
+  </section>
+  <section class="panel">
+   <h2>Identitas Mobil</h2>
+   <div class="grid">
+    <div class="field"><label>Nama Mobil</label><select id="carName"><option>Red Comet</option><option>Blue Falcon</option><option>Black Shadow</option><option>White Storm</option><option>Green Viper</option><option>Thunder Dragon</option><option>Neo Tridagger</option><option>Custom Racer</option></select></div>
+    <div class="field"><label>Warna Body</label><input id="bodyColor" type="color" value="#e52f45"></div>
+    <div class="field"><label>Model Body</label><select id="body"><option value="aero">Aero Avante</option><option value="sonic">Sonic Saber</option><option value="tridagger">Tridagger</option><option value="racing">Racing Custom</option><option value="low">Low Profile</option></select></div>
+    <div class="field"><label>Chassis</label><select id="chassis"><option value="ms">MS Chassis</option><option value="ma">MA Chassis</option><option value="fm">FM-A Chassis</option><option value="ar">AR Chassis</option><option value="vs">VS Chassis</option><option value="super2">Super-II Chassis</option><option value="vZ">VZ Chassis</option></select></div>
+    <div class="field"><label>Kelas</label><select id="classMode"><option value="bmax">B-MAX</option><option value="open">Open Class / Damper</option></select></div>
+    <div class="field"><label>Ban</label><select id="tires"><option value="low">Low Profile</option><option value="super">Super Hard</option><option value="hard">Hard</option><option value="medium">Medium</option><option value="soft">Soft</option><option value="small">Small Diameter</option></select></div>
+   </div>
+   <h2 style="margin-top:15px">Mesin & Transmisi</h2>
+   <div class="grid">
+    <div class="field"><label>Motor</label><select id="motor"><option value="0.88">Rev-Tuned 2</option><option value="0.95">Torque-Tuned 2</option><option value="1">Atomic-Tuned 2</option><option value="1.08">Sprint-Dash</option><option value="1.12">Power-Dash</option><option value="1.16">Hyper-Dash 3</option><option value="1.2">Light-Dash</option><option value="1.25">Mach-Dash</option><option value="1.3">Ultra-Dash</option><option value="1.34">Plasma-Dash (simulasi)</option></select></div>
+    <div class="field"><label>Rasio Gear</label><select id="gear"><option value="3.5">3.5:1</option><option value="4" selected>4:1</option><option value="4.2">4.2:1</option><option value="5">5:1</option></select></div>
+    <div class="field"><label>Jenis Gear</label><select id="gearType"><option>標準 Gear</option><option>High Speed Gear</option><option>Torque Gear</option><option>Counter Gear Reinforced</option></select></div>
+    <div class="field"><label>Baterai</label><select id="battery"><option value="0.88">Alkaline</option><option value="1">NiMH Rechargeable</option><option value="1.04">Fresh NiMH (simulasi)</option></select></div>
+   </div>
+   <h2 style="margin-top:15px">Roller, Damper & Part</h2>
+   <div class="parts">
+    <div class="part"><label>Roller depan</label><select id="frontRoller"><option value="0.5">Plastic 13 mm</option><option value="0.8">Aluminium 13 mm</option><option value="1">Aluminium 19 mm</option><option value="1.08">Bearing 19 mm</option><option value="0.9">Double 13 mm</option></select></div>
+    <div class="part"><label>Roller belakang</label><select id="rearRoller"><option value="0.5">Plastic 13 mm</option><option value="0.8">Aluminium 13 mm</option><option value="1">Aluminium 19 mm</option><option value="1.08">Bearing 19 mm</option><option value="0.9">Double 13 mm</option></select></div>
+    <div class="part"><label>Mass damper</label><select id="damper"><option value="0">Tanpa damper</option><option value="0.4">Short mass damper</option><option value="0.7">Cylinder mass damper</option><option value="1">Block mass damper</option><option value="1.2">Swinging damper</option></select></div>
+    <div class="part"><label>Brake</label><select id="brake"><option value="0.2">Tanpa brake</option><option value="0.5">Low friction sponge</option><option value="0.8">Medium sponge</option><option value="1">High friction sponge</option></select></div>
+    <div class="part"><label>Stabilizer</label><select id="stabilizer"><option value="0">Tanpa stabilizer</option><option value="0.4">Stabilizer pole</option><option value="0.7">Mass stabilizer</option><option value="1">Carbon stabilizer</option></select></div>
+    <div class="part"><label>FRP / Carbon plate</label><select id="plate"><option value="0.4">FRP plate</option><option value="0.7">Carbon plate</option><option value="0.2">Tanpa plate</option></select></div>
+    <div class="part"><label>Roller stay</label><select id="stay"><option>FRP Wide</option><option>Carbon Wide</option><option>Rear stay</option><option>Front stay</option><option>Custom stay</option></select></div>
+    <div class="part"><label>Wheel</label><select id="wheel"><option>5-Spoke</option><option>Six-Spoke</option><option>Dish Wheel</option><option>Carbon Wheel</option><option>Low Friction Wheel</option></select></div>
+    <div class="part"><label>Bearing</label><select id="bearing"><option value="0.7">Plastic bushing</option><option value="0.9">620 bearing</option><option value="1">HG bearing</option></select></div>
+    <div class="part"><label>Body damper</label><select id="bodyDamper"><option value="0">Off</option><option value="0.5">On</option></select></div>
+   </div>
+   <div class="actions" style="margin-top:12px"><button class="primary" id="apply">✓ Terapkan Setup</button><button class="secondary" id="default">Reset Setup</button></div>
+  </section>
+ </div>
+</div>
+<div id="raceTab" class="tabpage hidden">
+ <section class="panel"><h2>Lintasan 3D Race Track</h2><div class="viewer"><canvas id="track3d" style="height:390px"></canvas><div class="viewtag">3D • RACE TRACK</div><div class="viewhelp">Geser untuk mengubah sudut pandang</div></div>
+ <div class="grid" style="margin-top:9px"><div class="field"><label>Lintasan</label><select id="trackMode"><option value="technical">Technical Circuit</option><option value="speed">Speed Oval</option><option value="mixed">Mixed Circuit</option></select></div><div class="field"><label>Target Lap</label><select id="laps"><option>3</option><option selected>5</option><option>10</option></select></div></div>
+ <div class="actions" style="margin-top:10px"><button class="primary" id="startRace">▶ MULAI BALAP</button><button class="secondary" id="pauseRace">Ⅱ JEDA</button><button class="gold" id="resetRace">↻ ULANG</button></div>
+ <div class="stats"><div class="stat"><small>STATUS</small><b id="raceStatus">SIAP</b></div><div class="stat"><small>LAP</small><b id="raceLap">0 / 5</b></div><div class="stat"><small>EST. SPEED</small><b id="raceSpeed">0</b></div></div>
+ <p class="hint">Balapan memakai estimasi setup yang dipilih di Garasi. Simulasi ini untuk hiburan, bukan prediksi hasil lomba nyata.</p></section>
+ <section class="panel"><h2>Leaderboard</h2><table><thead><tr><th>Posisi</th><th>Mobil</th><th>Lap</th><th>Status</th></tr></thead><tbody id="leaderboard"></tbody></table></section>
+</div>
+<div id="guide" class="tabpage hidden"><section class="panel"><h2>Panduan Kategori</h2><p class="hint"><b>B-MAX:</b> kategori dengan batas modifikasi tertentu sesuai regulasi penyelenggara. Simulator ini menyediakan pilihan part sebagai eksplorasi setup; tidak memvalidasi legalitas part.</p><p class="hint"><b>Open Class / Damper:</b> pilihan damper dan komponen lebih bebas dalam simulator. Aturan sebenarnya bergantung event atau komunitas.</p><h2>Kontrol 3D</h2><p class="hint">Geser layar untuk memutar model. Cubit dua jari atau scroll untuk zoom. Tekan Reset Kamera untuk kembali ke sudut awal. Pilihan komponen membangun ulang tampilan mobil 3D.</p><h2>Catatan</h2><p class="hint">Model 3D dan angka performa merupakan representasi visual dan rumus sederhana buatan aplikasi. Nama kelas, komponen, dan spesifikasi dapat berbeda menurut produk serta regulasi lokal. Pastikan memeriksa aturan resmi sebelum mengikuti lomba.</p></section></div>
+</main><footer>MINI 4WD 3D GARAGE LAB • Fan-made simulator, not affiliated with Tamiya</footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-const canvas=document.getElementById('race'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let running=false,finished=false,last=0,elapsed=0,progress=[0,0,0],raf=0;
-const cars=[{name:'Red Comet',color:'#f04452',base:1},{name:'Blue Falcon',color:'#39a9e8',base:.96},{name:'Black Shadow',color:'#d2d9df',base:.92}],gearRatios=[3.5,4,5];
-function track(){return $('trackMode').value}function cls(){return $('classMode').value}
-function settings(){let motor=+$('motor').value,gear=gearRatios[+$('gear').value],roller=+$('roller').value,damper=+$('damper').value,weight=+$('weight').value,battery=+$('battery').value;return{speed:motor*(4.4/gear)*(.78+roller/400)*(1.15-weight/220)*battery/90,stability:.45+roller/180+damper/250-Math.abs(weight-37)/180,roller,damper,weight,battery,gear}}
-function updateTuning(){$('gearVal').textContent=gearRatios[+$('gear').value]+':1';['roller','damper','battery'].forEach(id=>$(id+'Val').textContent=$(id).value+'%');$('weightVal').textContent=$('weight').value+' g';let s=settings(),score=Math.round(Math.min(99,Math.max(35,50+s.speed*19+s.stability*13)));$('rating').textContent=score+'/100';let advice=s.stability<.85?'Stabilitas relatif rendah: naikkan roller atau sesuaikan damper.':s.speed>1.25?'Setup cenderung cepat: perhatikan kestabilan saat melewati tikungan.':'Setup cukup seimbang untuk simulasi lintasan.';$('advice').textContent=advice+(cls()==='bmax'?' Mode B-MAX aktif; sesuaikan part dengan regulasi event.':' Mode Damper/Open aktif; damper memengaruhi kestabilan simulasi.')}
-function drawCar(x,y,color,angle,name){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,5,26,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(-24,-12,9,24);ctx.fillRect(15,-12,9,24);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-22,-10,44,20,7);ctx.fill();ctx.fillStyle='#dce8ef';ctx.fillRect(-8,-7,16,14);ctx.fillStyle='#16212a';ctx.fillRect(-19,-7,7,14);ctx.fillRect(12,-7,7,14);ctx.fillStyle='#fff';ctx.font='bold 8px Arial';ctx.textAlign='center';ctx.fillText(name.split(' ')[0].toUpperCase(),0,3);ctx.restore()}
-function draw(){let w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#1b303c');bg.addColorStop(1,'#0d171e');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff0a';ctx.lineWidth=1;for(let x=0;x<w;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-let cx=450,cy=294,rx=track()==='speed'?345:track()==='technical'?300:325,ry=track()==='speed'?220:track()==='technical'?180:205;
-ctx.lineWidth=10;ctx.strokeStyle='#7e8c94';ctx.beginPath();ctx.ellipse(cx,cy,rx+30,ry+30,0,0,Math.PI*2);ctx.stroke();let colors=['#ef4054','#e9edf0','#39a9e8'];
-for(let i=0;i<3;i++){ctx.lineWidth=42;ctx.strokeStyle=colors[i]+'22';ctx.beginPath();ctx.ellipse(cx,cy,rx-i*43,ry-i*28,0,0,Math.PI*2);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle=colors[i];ctx.setLineDash([15,12]);ctx.beginPath();ctx.ellipse(cx,cy,rx-i*43,ry-i*28,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
-ctx.fillStyle='#263b48';ctx.beginPath();ctx.ellipse(cx,cy,rx-130,ry-90,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e8eef2';ctx.font='bold 26px Arial';ctx.textAlign='center';ctx.fillText('MINI 4WD',cx,cy-8);ctx.fillStyle='#aabac4';ctx.font='bold 14px Arial';ctx.fillText(cls()==='bmax'?'B-MAX CIRCUIT':'DAMPER / OPEN CIRCUIT',cx,cy+20);
-ctx.save();ctx.translate(cx+rx+13,cy);ctx.rotate(Math.PI/2);for(let j=0;j<8;j++)for(let k=0;k<2;k++){ctx.fillStyle=(j+k)%2?'#fff':'#111';ctx.fillRect(j*5-20,k*8-8,5,8)}ctx.restore();
-cars.forEach((car,i)=>{let a=progress[i]*Math.PI*2-Math.PI/2,rrX=rx-i*43,rrY=ry-i*28;drawCar(cx+rrX*Math.cos(a),cy+rrY*Math.sin(a),car.color,Math.atan2(rrY*Math.cos(a),-rrX*Math.sin(a)),i===0?$('carName').value:car.name)})}
-function renderBoard(){let rows=cars.map((c,i)=>({name:i===0?$('carName').value:c.name,lap:Math.floor(progress[i]),done:finished&&i===0,status:finished&&i===0?'FINISH':running?'BALAP':'SIAP',p:progress[i]})).sort((a,b)=>b.p-a.p);$('leaderboard').innerHTML=rows.map((r,i)=>`<tr><td><b>${i+1}</b></td><td>${r.name}</td><td>${Math.min(+$('lapsInput').value,r.lap)} / ${$('lapsInput').value}</td><td><span class="tag">${r.status}</span></td></tr>`).join('')}
-function start(){if(finished)reset();if(running)return;running=true;last=0;$('status').textContent='BALAP';raf=requestAnimationFrame(tick)}
-function pause(){running=false;cancelAnimationFrame(raf);if(!finished)$('status').textContent='JEDA'}
-function reset(){running=false;finished=false;cancelAnimationFrame(raf);progress=[0,0,0];elapsed=0;$('status').textContent='SIAP';$('lap').textContent='0 / '+$('lapsInput').value;$('speed').textContent='0 km/j';draw();renderBoard()}
-function tick(t){if(!running)return;if(!last)last=t;let dt=Math.min(.05,(t-last)/1000);last=t;elapsed+=dt;let s=settings(),technical=track()==='technical'?.94:track()==='speed'?1.08:1,userSpeed=s.speed*technical*(cls()==='damper'?(1+s.damper/650):1),speeds=[userSpeed,.96*technical,.92*technical];for(let i=0;i<3;i++)progress[i]+=dt*speeds[i]*(1+Math.sin(elapsed*(1.2+i*.3)+i)*.018)/13;let target=+$('lapsInput').value;$('lap').textContent=Math.min(target,Math.floor(progress[0]))+' / '+target;$('speed').textContent=Math.round(userSpeed*42)+' km/j';if(progress[0]>=target){progress[0]=target;running=false;finished=true;$('status').textContent='FINISH';$('speed').textContent='FINISH'}draw();renderBoard();if(running)raf=requestAnimationFrame(tick)}
-$('start').onclick=start;$('pause').onclick=pause;$('reset').onclick=reset;
-['classMode','trackMode','lapsInput','carName','motor','gear','roller','damper','weight','battery'].forEach(id=>$(id).addEventListener('input',()=>{updateTuning();if(id==='classMode')$('classNote').textContent=cls()==='bmax'?'B-MAX: simulasi setup seimbang untuk kelas B-MAX.':'Damper / Open: damper dan kestabilan lebih berpengaruh dalam simulasi.';if(!running){draw();renderBoard()}}));
-updateTuning();reset();
+const $=id=>document.getElementById(id);let scene,camera,renderer,carGroup,orbit={yaw:-.65,pitch:.72,dist:8.2},drag=null;
+function init3D(canvasId,kind){
+ const canvas=$(canvasId),sc=new THREE.Scene();sc.background=new THREE.Color(kind==='car'?0x111d26:0x0d171e);
+ const cam=new THREE.PerspectiveCamera(42,1,.1,150);cam.position.set(6,5,7);
+ const ren=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ sc.add(new THREE.HemisphereLight(0xdceeff,0x25313a,2.0));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,9,5);key.castShadow=true;sc.add(key);
+ const fill=new THREE.DirectionalLight(0x70a8db,1.1);fill.position.set(-5,3,-4);sc.add(fill);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:kind==='car'?0x26343d:0x1c2b32,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.36;floor.receiveShadow=true;sc.add(floor);
+ return{scene:sc,camera:cam,renderer:ren,canvas,kind};
+}
+const car3=init3D('view3d','car'),track3=init3D('track3d','track');
+function mat(color,metal=0,rough=.5){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough})}
+function box(parent,w,h,d,material,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cylinder(parent,r1,r2,len,material,x,y,z,rotZ=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,24),material);m.rotation.z=rotZ;m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function buildCar(){
+ const sc=car3.scene;if(carGroup)sc.remove(carGroup);carGroup=new THREE.Group();sc.add(carGroup);
+ const bodyColor=new THREE.Color($('bodyColor').value),bodyMat=mat(bodyColor,.32,.28),dark=mat(0x111820,.15,.45),chassisMat=mat(0x202a31,.55,.4),carbon=mat(0x20252b,.75,.3),metal=mat(0x9aa9b2,.8,.24),rubber=mat(0x111315,.05,.9),glass=mat(0x7ec5df,.55,.2),gold=mat(0xd5a83e,.7,.25);
+ const chassis=$('chassis').value,body=$('body').value;
+ box(carGroup,1.28,.16,3.15,chassisMat,0,.05,0);
+ // battery bays
+ for(let z of [-.65,.65]){box(carGroup,.88,.25,.62,mat(0x333e46),0,.2,z);cylinder(carGroup,.19,.19,.58,mat(0x252a2f),-.55,.22,z,Math.PI/2)}
+ // motor housing + motor detail
+ cylinder(carGroup,.28,.28,.8,mat(0xb0b7bd,.8,.22),0,.22,-.05,Math.PI/2);
+ cylinder(carGroup,.18,.18,.84,mat(0x384d5c,.5,.3),0,.22,-.05,Math.PI/2);
+ // gear hints
+ for(let i=0;i<2;i++){const g=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.07,16),gold);g.rotation.x=Math.PI/2;g.position.set(i?.28:-.28,.29,.1);carGroup.add(g)}
+ // body silhouette
+ let base=box(carGroup,1.12,.27,2.7,bodyMat,0,.38,0);
+ if(body==='aero'||body==='racing'){box(carGroup,.92,.22,1.45,bodyMat,0,.55,-.05);box(carGroup,.76,.13,.7,glass,0,.68,-.05);box(carGroup,1.02,.09,.45,bodyMat,0,.58,1.02);box(carGroup,.9,.08,.35,bodyMat,0,.58,-1.12)}
+ else if(body==='sonic'){box(carGroup,.9,.2,1.7,bodyMat,0,.55,-.15);box(carGroup,.75,.15,.65,glass,0,.68,-.25);box(carGroup,1.22,.1,.4,bodyMat,0,.57,1.0)}
+ else if(body==='tridagger'){box(carGroup,.82,.3,2.25,bodyMat,0,.58,0);box(carGroup,.65,.18,.72,glass,0,.75,-.15);box(carGroup,.45,.13,.55,bodyMat,0,.67,1.25)}
+ else {box(carGroup,.88,.16,1.7,bodyMat,0,.52,0);box(carGroup,.68,.12,.65,glass,0,.63,-.15)}
+ // canopy and racing stripes
+ box(carGroup,.68,.08,.68,glass,0,.68,-.28);
+ box(carGroup,.07,.025,2.1,mat(0xffffff,.15,.35),-.24,.535,0);box(carGroup,.07,.025,2.1,mat(0xffffff,.15,.35),.24,.535,0);
+ // wheels and axles
+ const tireChoice=$('tires').value,tireR=tireChoice==='small'?.28:.34;
+ for(let z of [-1.02,1.02])for(let x of [-.72,.72]){
+  cylinder(carGroup,tireR,tireR,.2,rubber,x,.18,z,Math.PI/2);
+  cylinder(carGroup,tireR*.55,tireR*.55,.215,mat(0x9aa5ab,.65,.35),x,.18,z,Math.PI/2);
+  cylinder(carGroup,.045,.045,.24,metal,x,.18,z,Math.PI/2);
+  // visible spokes
+  for(let a=0;a<5;a++){let spoke=box(carGroup,.035,.23,.035,metal,x,.18,z);spoke.rotation.z=a*Math.PI/2.5}
+ }
+ // roller stays and front/rear rollers
+ for(let z of [-1.72,1.72]){box(carGroup,1.9,.08,.18,carbon,0,.24,z);for(let x of [-.95,.95]){cylinder(carGroup,.17,.17,.1,metal,x,.26,z,Math.PI/2);cylinder(carGroup,.105,.105,.12,mat(0x20272c,.35,.3),x,.26,z,Math.PI/2)}}
+ const front=$('frontRoller').selectedIndex,rear=$('rearRoller').selectedIndex;
+ // damper weights
+ const damper=$('damper').value;if(+damper>0){let n=damper==='1.2'?4:2;for(let i=0;i<n;i++){cylinder(carGroup,.12,.12,.25,gold,(i%2?-.48:.48),.38,(i<n/2?-.85:.85),Math.PI/2)}}
+ if($('stabilizer').value!=='0'){for(let x of [-.48,.48])cylinder(carGroup,.045,.045,.45,metal,x,.4,1.35)}
+ if($('bodyDamper').value==='0.5'){for(let x of [-.4,.4])box(carGroup,.13,.12,.2,gold,x,.66,1.12)}
+ // front indicator and nose
+ box(carGroup,.5,.12,.22,bodyMat,0,.48,1.42);
+ carGroup.position.y=.15;
+}
+function addTrack(){const s=track3.scene;while(s.children.length>3){const o=s.children.pop();if(o.geometry)o.geometry.dispose()}
+ const railmat=[mat(0xe23c4e,.25,.45),mat(0xe9eef2,.2,.4),mat(0x3199d1,.25,.4)];
+ let rx=$('trackMode').value==='speed'?5.1:4.4,rz=$('trackMode').value==='technical'?2.7:3.25;
+ for(let lane=0;lane<3;lane++){let xoff=(lane-1)*.48;let pts=[];for(let i=0;i<=120;i++){let a=i/120*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*(rx-lane*.24),.05,Math.sin(a)*(rz-lane*.15)))}const curve=new THREE.CatmullRomCurve3(pts,true);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,160,.12,8,true),railmat[lane]);s.add(tube);const road=new THREE.Mesh(new THREE.TubeGeometry(curve,160,.19,8,true),mat(0x3b4b55,.1,.8));road.position.y=-.1;s.add(road)}
+ const center=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.08,48),mat(0x253945));center.position.y=-.25;s.add(center);
+}
+function setView(v){const {camera,renderer,canvas}=v;const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);if(canvas.width!==Math.round(width*Math.min(devicePixelRatio,2))||canvas.height!==Math.round(height*Math.min(devicePixelRatio,2))){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}}
+function animate(){requestAnimationFrame(animate);[car3,track3].forEach(v=>{setView(v);if(v===car3){cameraOrbit(v,orbit)}else{v.camera.position.set(7,6,8);v.camera.lookAt(0,0,0)}v.renderer.render(v.scene,v.camera)})}
+function cameraOrbit(v,o){v.camera.position.set(o.dist*Math.sin(o.yaw)*Math.cos(o.pitch),o.dist*Math.sin(o.pitch),o.dist*Math.cos(o.yaw)*Math.cos(o.pitch));v.camera.lookAt(0,.25,0)}
+function controls(v,o){let c=v.canvas;c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;o.yaw-=dx*.009;o.pitch=Math.max(.12,Math.min(1.35,o.pitch+dy*.008))});c.addEventListener('pointerup',()=>drag=null);c.addEventListener('pointercancel',()=>drag=null);c.addEventListener('wheel',e=>{o.dist=Math.max(4.5,Math.min(14,o.dist+e.deltaY*.01));e.preventDefault()},{passive:false})}
+function stats(){let motor=+$('motor').value,gear=+$('gear').value,battery=+$('battery').value,fr=+$('frontRoller').value,rr=+$('rearRoller').value,dam=+$('damper').value,br=+$('brake').value,stab=+$('stabilizer').value,plate=+$('plate').value,bear=+$('bearing').value;let power=motor*(4/gear)*battery*(.85+bear*.15)*(1-br*.12);let stability=.45+(fr+rr)*.13+dam*.19+stab*.15+plate*.08;let weight=31+dam*7+stab*2+plate*2+(fr+rr)*1.4;return{power,stability,weight,score:Math.round(Math.min(99,Math.max(20,power*42+stability*24)))}}
+function updateStats(){let s=stats();$('powerStat').textContent=s.power.toFixed(2);$('stabilityStat').textContent=Math.round(Math.min(99,s.stability*70))+'%';$('weightStat').textContent=Math.round(s.weight)+' g';$('scorebar').style.width=s.score+'%';$('buildAdvice').textContent=s.power>1.15&&s.stability<1.05?'Setup cepat, tetapi stabilitas perlu diperhatikan.':s.stability>1.3?'Setup cenderung stabil; cek tambahan bobot dan hambatan.':'Estimasi setup cukup seimbang. Angka hanya simulasi, bukan data uji nyata.'}
+function rebuild(){buildCar();updateStats()}
+$('apply').onclick=rebuild;$('default').onclick=()=>{['bodyColor','body','chassis','classMode','tires','motor','gear','gearType','battery','frontRoller','rearRoller','damper','brake','stabilizer','plate','stay','wheel','bearing','bodyDamper'].forEach(id=>{let e=$(id);if(e.tagName==='INPUT')e.value=id==='bodyColor'?'#e52f45':e.defaultValue;else e.selectedIndex=0});rebuild()};
+$('randomPaint').onclick=()=>{$('bodyColor').value='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');rebuild()};
+$('resetCamera').onclick=()=>{orbit={yaw:-.65,pitch:.72,dist:8.2}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='raceTab'){addTrack();setTimeout(()=>setView(track3),30)}});
+['trackMode'].forEach(id=>$(id).onchange=()=>addTrack());
+let raceRunning=false,raceDone=false,raceStart=0,raceProgress=0,raceRAF=0;
+function renderBoard(){let lap=Math.min(+$('laps').value,Math.floor(raceProgress));$('leaderboard').innerHTML=[{n:$('carName').value,p:raceProgress},{n:'Blue Falcon',p:raceProgress*.96},{n:'Black Shadow',p:raceProgress*.92}].sort((a,b)=>b.p-a.p).map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${Math.min(+$('laps').value,Math.floor(x.p))}</td><td>${raceDone&&i===0?'FINISH':raceRunning?'BALAP':'SIAP'}</td></tr>`).join('')}
+function raceTick(t){if(!raceRunning)return;if(!raceStart)raceStart=t;let s=stats(),dt=Math.min(.05,(t-(raceTick.last||t))/1000);raceTick.last=t;let speed=s.power*($('classMode').value==='open'?1.06:1);raceProgress+=dt*speed/5.5;$('raceLap').textContent=Math.min(+$('laps').value,Math.floor(raceProgress))+' / '+$('laps').value;$('raceSpeed').textContent=Math.round(speed*42)+' km/j';if(raceProgress>=+$('laps').value){raceProgress=+$('laps').value;raceRunning=false;raceDone=true;$('raceStatus').textContent='FINISH'}renderBoard();if(raceRunning)raceRAF=requestAnimationFrame(raceTick)}
+$('startRace').onclick=()=>{if(raceDone){raceProgress=0;raceDone=false}if(raceRunning)return;raceRunning=true;raceStart=0;raceTick.last=0;$('raceStatus').textContent='BALAP';raceRAF=requestAnimationFrame(raceTick)};
+$('pauseRace').onclick=()=>{raceRunning=false;cancelAnimationFrame(raceRAF);if(!raceDone)$('raceStatus').textContent='JEDA'};
+$('resetRace').onclick=()=>{raceRunning=false;raceDone=false;cancelAnimationFrame(raceRAF);raceProgress=0;$('raceStatus').textContent='SIAP';$('raceLap').textContent='0 / '+$('laps').value;$('raceSpeed').textContent='0';renderBoard()};
+init3D;buildCar();addTrack();controls(car3,orbit);animate();updateStats();renderBoard();
 </script></body></html>
