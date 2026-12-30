@@ -78,18 +78,18 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 }
 
 .report-item{
-  padding:8px 0 10px;
-  margin:4px 0 8px;
+  padding:9px 0 12px;
+  margin:4px 0 10px;
   border-bottom:1.5px solid #d7dadd;
   break-inside:avoid;
   page-break-inside:avoid;
 }
 .report-item:last-of-type{border-bottom:0}
-.report-item h4{margin:0 0 4px;font-size:13px;color:#17191b}
-.report-item p{font-size:11.5px;margin:6px 0 2px}
-.report-item .result-text{font-size:11.5px;line-height:1.4}
-.report-section{margin:10px 0 0;padding-top:6px;border-top:1px solid #cfd3d6;break-inside:avoid;page-break-inside:avoid}
-.report-section h3{font-size:12.5px;margin:0 0 5px}
+.report-item h4{margin:0 0 5px;font-size:13.5px;color:#17191b}
+.report-item p{font-size:12px;margin:7px 0 3px}
+.report-item .result-text{font-size:12px;line-height:1.45}
+.report-section{margin:12px 0 0;padding-top:8px;border-top:1px solid #cfd3d6;break-inside:avoid;page-break-inside:avoid}
+.report-section h3{font-size:13px;margin:0 0 6px}
 .results-page{break-before:page;page-break-before:always}
 .results-sheet{display:flex;flex-direction:column;justify-content:flex-start;padding:0;margin:0}
 .results-sheet+.results-sheet{break-before:page;page-break-before:always;margin-top:22px;padding-top:16px;border-top:2px dashed #d5d8da}
@@ -103,7 +103,7 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   .photo-grid.cols-1{grid-template-columns:1fr}
 }
 
-/* PENGATURAN CETAK A4 PRESISI */
+/* PENGATURAN CETAK A4 PRESISI (MAKS. 2 HASIL / LEMBAR) */
 @page{
   size:A4 portrait;
   margin:10mm 11mm 10mm 11mm;
@@ -124,9 +124,9 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   #preview{display:block;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;overflow:visible!important}
   .brand-banner{min-height:24mm;break-inside:avoid;page-break-inside:avoid}
   .report-title{break-after:avoid;page-break-after:avoid}
-  .section-tab{break-after:avoid;page-break-after:avoid;margin:4mm 0 3mm}
+  .section-tab{break-after:avoid;page-break-after:avoid;margin:4mm 0 3.5mm}
   .meta{break-inside:avoid;page-break-inside:avoid;margin:4mm 0 4mm}
-  .meta td{padding:2.2mm 2.8mm;font-size:9.5pt}
+  .meta td{padding:2.4mm 3mm;font-size:9.5pt}
   .results-page{display:block!important;break-before:page!important;page-break-before:always!important}
   .results-sheet{margin:0!important;padding:0!important;border:0!important;min-height:auto}
   .results-sheet+.results-sheet{break-before:page!important;page-break-before:always!important;margin-top:0!important;padding-top:0!important;border-top:0!important}
@@ -134,33 +134,32 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   .report-item{
     break-inside:avoid;
     page-break-inside:avoid;
-    padding:2.2mm 0 3mm;
-    margin:0 0 2mm;
+    padding:3mm 0 4mm;
+    margin:0 0 3mm;
     border-bottom:0.4mm solid #d1d5d8;
   }
-  .report-item h4{font-size:10.5pt;margin:0 0 1.2mm}
-  .report-item p{font-size:9pt;margin:2mm 0 1mm}
-  .report-item .result-text{font-size:9.2pt;line-height:1.32}
+  .report-item h4{font-size:11pt;margin:0 0 1.5mm}
+  .report-item p{font-size:9.5pt;margin:2.5mm 0 1.2mm}
+  .report-item .result-text{font-size:9.5pt;line-height:1.38}
   .photo-grid{
-    gap:2.5mm;
-    margin-top:1.5mm;
+    gap:3mm;
+    margin-top:2mm;
     grid-template-columns:repeat(3,1fr)!important;
   }
-  .photo-grid.cols-1{grid-template-columns:115mm!important;justify-content:center}
+  .photo-grid.cols-1{grid-template-columns:125mm!important;justify-content:center}
   .photo-grid.cols-2{grid-template-columns:repeat(2,1fr)!important}
   .photo-box{
-    border:0.3mm solid #bfc4c8;
-    border-radius:1mm;
-    height:45mm;
-    max-height:48mm;
+    border:0.35mm solid #bfc4c8;
+    border-radius:1.2mm;
+    height:66mm;
+    max-height:70mm;
     aspect-ratio:auto!important;
   }
-  /* Jika foto dalam 1 item banyak (>3), sesuaikan sedikit agar tetap proporsional dalam 1 halaman */
-  .photo-grid.dense .photo-box{height:38mm;max-height:40mm}
-  .briefing-grid .photo-box{height:58mm;max-height:62mm}
-  .report-section{margin-top:2.5mm;padding-top:2mm}
-  .report-section h3{font-size:10pt;margin-bottom:1.2mm}
-  .report-footer{height:5mm;margin-top:4mm;break-inside:avoid}
+  .photo-grid.dense .photo-box{height:52mm;max-height:56mm}
+  .briefing-grid .photo-box{height:60mm;max-height:64mm}
+  .report-section{margin-top:3.5mm;padding-top:2.5mm}
+  .report-section h3{font-size:10.5pt;margin-bottom:1.5mm}
+  .report-footer{height:5.5mm;margin-top:5mm;break-inside:avoid}
 }
 </style>
 </head>
@@ -202,7 +201,7 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 <h2>Hasil Pemeriksaan</h2>
 <div id="items"></div>
 <button class="secondary" type="button" onclick="tambahItem()">+ Tambah Hasil Pemeriksaan</button>
-<div class="help">Setiap hasil pemeriksaan mendukung foto tidak terbatas dan otomatis tertata maksimal 3 hasil per halaman cetak A4.</div>
+<div class="help">Setiap hasil pemeriksaan mendukung foto tidak terbatas dan otomatis tertata maksimal 2 hasil per halaman cetak A4.</div>
 </section>
 
 <section class="panel">
@@ -427,7 +426,7 @@ async function buatPreview(){
     </div>`;
   } else {
     for (let i = 0; i < items.length; i++) {
-      if (i % 3 === 0) {
+      if (i % 2 === 0) {
         out += `<div class="results-sheet"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
       }
       const el = items[i];
@@ -442,7 +441,7 @@ async function buatPreview(){
         ${await fotoHTML(photos)}
       </div>`;
 
-      if (i % 3 === 2 || i === items.length - 1) {
+      if (i % 2 === 1 || i === items.length - 1) {
         if (i === items.length - 1) {
           out += `<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value || '-').replace(/\n/g,'<br>')}</div></div>`;
         }
