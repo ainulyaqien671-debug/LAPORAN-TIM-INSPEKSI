@@ -1,203 +1,200 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini 4WD Simulator - Damper & B-MAX</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #121212; color: #f0f0f0; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-        h1 { color: #ff3b30; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
-        p.subtitle { color: #aaa; margin-top: 0; margin-bottom: 20px; font-size: 0.9rem; }
-        .container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1100px; width: 100%; }
-        
-        /* Panel Tuning */
-        .panel { background: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; flex: 1; min-width: 300px; }
-        .panel h2 { margin-top: 0; font-size: 1.2rem; border-bottom: 2px solid #ff3b30; padding-bottom: 8px; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 0.85rem; color: #ccc; margin-bottom: 4px; }
-        select, input[type="range"] { width: 100%; padding: 8px; background: #2c2c2c; color: white; border: 1px solid #444; border-radius: 5px; }
-        .val-display { float: right; color: #4cd964; font-weight: bold; }
-        
-        button { width: 100%; padding: 12px; background: #ff3b30; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
-        button:hover { background: #d63026; }
-        button.reset { background: #444; margin-top: 8px; }
-        button.reset:hover { background: #555; }
-
-        /* Area Simulasi & Canvas */
-        .sim-area { flex: 2; min-width: 350px; display: flex; flex-direction: column; gap: 15px; }
-        canvas { background: #181818; border: 2px solid #333; border-radius: 10px; width: 100%; height: 280px; }
-        
-        /* Telemetri & Log */
-        .telemetry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        .stat-box { background: #1e1e1e; padding: 12px; border-radius: 8px; border: 1px solid #333; text-align: center; }
-        .stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; }
-        .stat-val { font-size: 1.3rem; font-weight: bold; color: #fff; margin-top: 4px; }
-        
-        .log-box { background: #181818; border: 1px solid #333; border-radius: 8px; padding: 12px; height: 140px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; }
-        .log-info { color: #ccc; }
-        .log-warn { color: #ffcc00; }
-        .log-danger { color: #ff3b30; font-weight: bold; }
-        .log-success { color: #4cd964; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Laporan Pemeriksaan</title>
+<style>
+:root{--navy:#20252b;--blue:#c9152b;--bg:#eef0f2;--line:#d2d5d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#1d2935}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#17191d 0%,#34383e 52%,#555b62 100%);color:white;padding:28px 16px 24px;text-align:center;border-bottom:5px solid #c9152b}
+header:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 115%,#0a1824 0 22%,transparent 22.5%),linear-gradient(165deg,transparent 0 58%,#183b50 58.2% 60%,transparent 60.2%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0b 47px 49px,transparent 50px 94px)}
+.header-kicker{font-size:10px;letter-spacing:3px;font-weight:700;color:#ffffff;margin-bottom:7px}
+header h1{font-size:22px;letter-spacing:1px;margin:0 0 6px;text-shadow:0 2px 8px #0008}
+header p{font-size:12px;margin:0;opacity:.9}
+.hero-scene{max-width:760px;height:92px;margin:17px auto 0;position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(#d9dde1 0%,#f4f5f6 62%,#737980 63%,#34383e 100%);border:1px solid #ffffff88}
+.hero-scene .tunnel{position:absolute;left:5%;bottom:13px;width:39%;height:66px;border-radius:55% 55% 0 0;background:#25292e;border:8px solid #92979d;border-bottom:0;box-shadow:inset 0 0 0 4px #111418}
+.hero-scene .tunnel:after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:45px;background:linear-gradient(90deg,#111418,#555b62,#111418);border-radius:50% 50% 0 0}
+.hero-scene .bridge{position:absolute;right:0;bottom:22px;width:55%;height:8px;background:#aeb3b8;box-shadow:0 5px 0 #34383e}
+.hero-scene .bridge:before,.hero-scene .bridge:after{content:"";position:absolute;bottom:-22px;width:7px;height:22px;background:#aeb3b8}
+.hero-scene .bridge:before{left:18%}.hero-scene .bridge:after{right:18%}
+.hero-scene .train{position:absolute;right:10%;bottom:31px;width:43%;height:25px;background:linear-gradient(#ffffff 0 54%,#c9152b 55% 72%,#34383e 73%);border-radius:18px 8px 4px 4px;box-shadow:0 3px 6px #102b3a99}
+.hero-scene .train:before{content:"";position:absolute;right:0;top:3px;width:28px;height:14px;background:#34383e;border-radius:3px 8px 3px 3px}
+.hero-scene .train:after{content:"";position:absolute;left:12%;bottom:4px;width:65%;height:5px;background:repeating-linear-gradient(90deg,#292d32 0 13px,transparent 13px 22px)}
+.hero-scene .scene-label{position:absolute;left:12px;top:9px;color:#20252b;font-size:9px;font-weight:800;letter-spacing:1.5px}
+@media(max-width:480px){.hero-scene{height:78px}.hero-scene .tunnel{height:55px}.hero-scene .train{width:48%;right:5%}}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.panel{background:linear-gradient(145deg,#fff 0%,#f7f8f9 100%);border:1px solid var(--line);border-top:3px solid #c9152b;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #102a4310}
+h2{font-size:17px;color:var(--navy);margin:0 0 14px}
+.panel h2:before{content:"";display:inline-block;width:5px;height:17px;background:#c9152b;border-radius:3px;margin-right:9px;vertical-align:-3px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;padding:11px;border:1px solid #bdc9d4;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}
+input[type=file]{width:100%;font-size:13px;margin-top:6px}
+.help{font-size:11px;color:#657586;margin-top:5px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;margin:12px 0;background:#fbfcfd}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-head strong{color:var(--navy)}
+button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e5e7e9;color:var(--navy)}
+.danger{background:#fee8e7;color:#a32620;padding:7px 10px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+#preview{background:white;border:1px solid #cbd5df;border-radius:8px;padding:22px;overflow-wrap:anywhere}
+.report-title{text-align:center;border-bottom:2px solid #c9152b;padding-bottom:12px;margin-bottom:16px}
+.report-title h2{font-size:20px;margin:0 0 5px}
+.meta{width:100%;border-collapse:collapse;margin:10px 0 16px}
+.meta td{border:1px solid #cbd5df;padding:8px;font-size:13px;vertical-align:top}
+.meta td:first-child{width:30%;font-weight:bold;background:#f4f7fa}
+.report-section{margin:15px 0}
+.report-section h3{font-size:14px;color:var(--navy);padding-bottom:5px}
+.photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photo-grid.centered{justify-content:center;text-align:center}
+.photo-grid img{width:180px;height:130px;object-fit:cover;border:1px solid #ccd5de;border-radius:4px}
+.report-item{padding:10px 0;margin:10px 0;break-inside:avoid}
+.report-item h4{margin:0 0 7px;color:var(--navy)}
+.empty{color:#718096;font-style:italic;font-size:12px}
+@media print{
+ @page{size:A4 portrait;margin:15mm}
+ body{background:white;color:#000}
+ header,.form-area,.actions,.no-print{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ .panel{border:0;box-shadow:none;padding:0;margin:0}
+ #preview{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;padding:0;overflow:visible}
+ .results-page{display:block!important;break-before:page!important;page-break-before:always!important;margin-top:0!important;padding-top:0!important}
+ .results-page>.report-section:first-child{margin-top:0!important}
+ .photo-grid img{width:48%;height:auto;max-height:90mm;object-fit:contain;border:0;border-radius:0}
+ .report-item{break-inside:avoid;border:0!important}
+ .report-section h3{border:0!important}
+}
+</style>
 </head>
 <body>
-
-    <h1>Mini 4WD Simulator</h1>
-    <p class="subtitle">Simulasi Fisika & Settingan Kelas Side Damper vs B-MAX</p>
-
-    <div class="container">
-        <!-- Panel Garage / Tuning -->
-        <div class="panel">
-            <h2>Garage & Setting</h2>
-            
-            <div class="form-group">
-                <label>Kelas Regulasi</label>
-                <select id="regClass" onchange="updateClassRules()">
-                    <option value="damper">Side Damper (STO Basic)</option>
-                    <option value="bmax">B-MAX (No-Cut / Body Plastik)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Sasis (Chassis)</label>
-                <select id="chassis">
-                    <option value="fma">FM-A (Front Motor - Stabil di Lompatan)</option>
-                    <option value="ma">MA (Midship - Akselerasi & Top Speed Seimbang)</option>
-                    <option value="vz">VZ (Ringan & Lincah di Tikungan)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Dinamo (Motor)</label>
-                <select id="motor">
-                    <option value="torque">Torque-Tuned 2 (Torsi Tinggi, RPM Rendah)</option>
-                    <option value="atomic">Atomic-Tuned 2 (Seimbang)</option>
-                    <option value="hyper" selected>Hyper-Dash 3 (Kencang, Butuh Rem Bagus)</option>
-                    <option value="mach">Mach-Dash Pro (Sangat Kencang, Rawan CO)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Gear Ratio</label>
-                <select id="gear">
-                    <option value="4.2">4.2:1 (Akselerasi Cepat)</option>
-                    <option value="3.7">3.7:1 (Seimbang)</option>
-                    <option value="3.5" selected>3.5:1 (Top Speed Tinggi)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Berat Mass Damper <span class="val-display" id="damperVal">12g</span></label>
-                <input type="range" id="damperWeight" min="0" max="30" value="12" oninput="document.getElementById('damperVal').innerText = this.value + 'g'">
-            </div>
-
-            <div class="form-group">
-                <label>Ketebalan Rem (Brake Sponge) <span class="val-display" id="brakeVal">2.0mm</span></label>
-                <input type="range" id="brakeThickness" min="0" max="4" step="0.5" value="2.0" oninput="document.getElementById('brakeVal').innerText = parseFloat(this.value).toFixed(1) + 'mm'">
-            </div>
-
-            <button onclick="startRace()">MULAI BALAPAN (3 LAP)</button>
-            <button class="reset" onclick="resetSim()">Reset Lintasan</button>
-        </div>
-
-        <!-- Area Visual & Telemetri -->
-        <div class="sim-area">
-            <canvas id="trackCanvas" width="700" height="280"></canvas>
-
-            <div class="telemetry">
-                <div class="stat-box">
-                    <div class="stat-label">Kecepatan</div>
-                    <div class="stat-val" id="speedDisp">0.0 m/s</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Lap</div>
-                    <div class="stat-val" id="lapDisp">0 / 3</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Waktu</div>
-                    <div class="stat-val" id="timeDisp">0.00 dtk</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Baterai</div>
-                    <div class="stat-val" id="battDisp">100%</div>
-                </div>
-            </div>
-
-            <div class="log-box" id="logBox">
-                <div class="log-info">Siap di garis start. Atur settingan di sebelah kiri lalu tekan Mulai Balapan.</div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const canvas = document.getElementById('trackCanvas');
-        const ctx = canvas.getContext('2d');
-        const logBox = document.getElementById('logBox');
-
-        // Database Komponen
-        const SPECS = {
-            motors: {
-                torque: { name: "Torque-Tuned 2", maxSpeed: 6.2, accel: 4.5, drain: 0.04 },
-                atomic: { name: "Atomic-Tuned 2", maxSpeed: 7.0, accel: 4.2, drain: 0.05 },
-                hyper:  { name: "Hyper-Dash 3", maxSpeed: 8.6, accel: 4.8, drain: 0.08 },
-                mach:   { name: "Mach-Dash Pro", maxSpeed: 9.8, accel: 5.2, drain: 0.11 }
-            },
-            chassis: {
-                fma: { name: "FM-A", baseWeight: 105, jumpStability: 1.25, cornerSpeed: 0.95 },
-                ma:  { name: "MA",   baseWeight: 110, jumpStability: 1.10, cornerSpeed: 1.00 },
-                vz:  { name: "VZ",   baseWeight: 95,  jumpStability: 0.90, cornerSpeed: 1.12 }
-            }
-        };
-
-        // Definisi Lintasan Tampak Samping (1 Lap = 700px)
-        // Tipe: straight, slope_up, tabletop, slope_down, corner, lc (lane changer)
-        const TRACK_SEGMENTS = [
-            { start: 0,   end: 120, type: 'straight',   yStart: 220, yEnd: 220, label: 'Start / Straight' },
-            { start: 120, end: 200, type: 'slope_up',   yStart: 220, yEnd: 140, label: 'Tanjakan (Slope)' },
-            { start: 200, end: 300, type: 'tabletop',   yStart: 140, yEnd: 140, label: 'Table Top' },
-            { start: 300, end: 380, type: 'slope_down', yStart: 140, yEnd: 220, label: 'Turunan & Landing' },
-            { start: 380, end: 500, type: 'corner',     yStart: 220, yEnd: 220, label: 'Tikungan Tajam' },
-            { start: 500, end: 600, type: 'lc',         yStart: 220, yEnd: 220, label: 'Lane Changer (LC)' },
-            { start: 600, end: 700, type: 'straight',   yStart: 220, yEnd: 220, label: 'Finish Straight' }
-        ];
-
-        let simState = {
-            running: false,
-            x: 20,
-            y: 220,
-            vy: 0, // Kecepatan vertikal (lompat)
-            isAirborne: false,
-            speed: 0,
-            lap: 1,
-            time: 0,
-            battery: 100,
-            crashed: false,
-            crashReason: ""
-        };
-
-        let animId;
-
-        function addLog(msg, type = 'log-info') {
-            const div = document.createElement('div');
-            div.className = type;
-            div.innerText = `[${simState.time.toFixed(2)}s] ${msg}`;
-            logBox.appendChild(div);
-            logBox.scrollTop = logBox.scrollHeight;
-        }
-
-        function updateClassRules() {
-            const reg = document.getElementById('regClass').value;
-            const damperInput = document.getElementById('damperWeight');
-            if (reg === 'bmax') {
-                // B-MAX body plastik lebih berat bawaannya, penempatan damper terbatas
-                if (damperInput.value > 20) {
-                    damperInput.value = 20;
-                    document.getElementById('damperVal').innerText = '20g';
-                }
-                damperInput.max = 20;
-            } else {
-                damperInput.max = 30;
-            }
-        }
-
+<header>
+ <h1>APLIKASI LAPORAN PEMERIKSAAN</h1>
+ <div class="header-kicker">JAKARTA — BANDUNG HIGH SPEED RAILWAY</div>
+ <p>Formulir dokumentasi kegiatan dan hasil pemeriksaan</p>
+ <div class="hero-scene" aria-label="Ilustrasi kereta cepat melintasi jembatan dan terowongan">
+  <span class="scene-label">BRIDGE • TUNNEL • WHOOSH</span>
+  <div class="tunnel"></div><div class="bridge"></div><div class="train"></div>
+ </div>
+</header>
+<main>
+ <div class="form-area">
+  <section class="panel">
+   <h2>Data Kegiatan</h2>
+   <label>Judul Tim</label>
+   <input id="judulTim" type="text" placeholder="Contoh: Tim 1 - Pemeriksaan Jembatan">
+   <label>Dokumentasi Briefing</label>
+   <input id="fotoBriefing" type="file" accept="image/*" multiple>
+   <div class="help">Pilih satu atau beberapa foto briefing. Foto akan tampil di bawah judul tim pada laporan.</div>
+   <label>Agenda</label>
+   <input id="agenda" type="text" placeholder="Agenda kegiatan pemeriksaan">
+   <label>Hari/Tanggal</label>
+   <input id="tanggal" type="date">
+   <label>Lokasi</label>
+   <input id="lokasi" type="text" placeholder="Lokasi pemeriksaan">
+   <label>Personil Bertugas</label>
+   <textarea id="personil" placeholder="Nama personil, jabatan, atau pembagian tugas"></textarea>
+   <label>Item Pemeriksaan</label>
+   <textarea id="daftarItem" placeholder="Tuliskan item/objek yang akan diperiksa, misalnya:\n1. Kondisi box girder\n2. Kondisi bearing pad\n3. Kondisi pagar pengaman"></textarea>
+   <div class="help">Daftar objek atau bagian yang menjadi lingkup pemeriksaan kegiatan.</div>
+  </section>
+  <section class="panel">
+   <h2>Hasil Pemeriksaan</h2>
+   <div id="items"></div>
+   <button class="secondary" type="button" onclick="tambahItem()">+ Tambah Hasil Pemeriksaan</button>
+   <div class="help">Isi hasil pemeriksaan dan unggah dokumentasi foto secara terpisah untuk setiap hasil.</div>
+  </section>
+  <section class="panel">
+   <h2>Catatan</h2>
+   <textarea id="catatan" placeholder="Tulis catatan tambahan..."></textarea>
+  </section>
+ </div>
+ <div class="actions">
+  <button class="primary" type="button" onclick="buatPreview()">Preview Laporan</button>
+  <button class="primary" type="button" onclick="cetakPDF()">Cetak / Simpan sebagai PDF (A4)</button>
+  <button class="secondary" type="button" onclick="resetForm()">Reset Form</button>
+ </div>
+ <section class="panel">
+  <h2 class="no-print">Preview Laporan</h2>
+  <div id="preview"><p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p></div>
+ </section>
+</main>
+<script>
+let itemCounter=0;
+const fotoBriefing=document.getElementById('fotoBriefing');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bacaFoto(file){return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve('');r.readAsDataURL(file);});}
+function tambahItem(){
+ const id=++itemCounter, wrap=document.createElement('div');
+ wrap.className='item';wrap.id='item-'+id;
+ wrap.innerHTML=`<div class="item-head"><strong>Hasil Pemeriksaan ${id}</strong><button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button></div>
+ <label>Uraian Hasil Pemeriksaan</label><textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
+ <label>Dokumentasi Foto Item ${id}</label>
+ <div class="photo-inputs"><input type="file" class="foto-item" accept="image/*" multiple></div>
+ <button type="button" class="secondary add-photo" onclick="tambahFoto(${id})">+ Tambah Pilihan Foto</button>
+ <div class="help">Bisa menambahkan foto berkali-kali. Semua foto pada item ini akan digabung dan tetap terpisah dari item lainnya.</div>`;
+ document.getElementById('items').appendChild(wrap);
+}
+function hapusItem(id){document.getElementById('item-'+id)?.remove();}
+function tambahFoto(id){
+ const holder=document.querySelector('#item-'+id+' .photo-inputs');
+ if(!holder)return;
+ const input=document.createElement('input');
+ input.type='file';input.accept='image/*';input.multiple=true;input.className='foto-item';
+ input.style.marginTop='8px';
+ holder.appendChild(input);
+}
+async function fotoHTML(files, centered=false){
+ if(!files||!files.length)return '<p class="empty">Tidak ada dokumentasi foto.</p>';
+ const imgs=await Promise.all([...files].map(bacaFoto));
+ return '<div class="photo-grid'+(centered?' centered':'')+'">'+imgs.filter(Boolean).map(src=>`<img src="${src}" alt="Dokumentasi pemeriksaan">`).join('')+'</div>';
+}
+async function buatPreview(){
+ const judul= document.getElementById('judulTim').value.trim();
+ const briefing=await fotoHTML(fotoBriefing.files,true);
+ const tanggalRaw=document.getElementById('tanggal').value;
+ const tanggal=tanggalRaw?new Date(tanggalRaw+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):'';
+ let out=`<div class="report-title"><h2>LAPORAN KEGIATAN PEMERIKSAAN</h2><strong>${esc(judul||'Judul Tim belum diisi')}</strong></div>
+ <div class="report-section"><h3>Dokumentasi Briefing</h3>${briefing}</div>
+ <table class="meta">
+ <tr><td>Agenda</td><td>${esc(document.getElementById('agenda').value||'-')}</td></tr>
+ <tr><td>Hari/Tanggal</td><td>${esc(tanggal||'-')}</td></tr>
+ <tr><td>Lokasi</td><td>${esc(document.getElementById('lokasi').value||'-')}</td></tr>
+ <tr><td>Personil Bertugas</td><td>${esc(document.getElementById('personil').value||'-').replace(/\n/g,'<br>')}</td></tr>
+ <tr><td>Item Pemeriksaan</td><td>${esc(document.getElementById('daftarItem').value||'-').replace(/\n/g,'<br>')}</td></tr>
+ </table>
+ <div class="results-page"><div class="report-section"><h3>Hasil Pemeriksaan</h3>`;
+ const items=[...document.querySelectorAll('.item')];
+ if(!items.length)out+='<p class="empty">Belum ada item pemeriksaan.</p>';
+ for(let i=0;i<items.length;i++){
+  const el=items[i],hasil=el.querySelector('.hasil-item').value.trim();
+  const allPhotoInputs=[...el.querySelectorAll('.foto-item')];
+  const allPhotos=allPhotoInputs.flatMap(input=>[...input.files]);
+  const photos=await fotoHTML(allPhotos);
+  out+=`<div class="report-item"><h4>Hasil Pemeriksaan ${i+1}</h4><div>${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${photos}</div>`;
+ }
+ out+=`</div><div class="report-section"><h3>Catatan</h3><div>${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div></div>`;
+ document.getElementById('preview').innerHTML=out;
+}
+async function cetakPDF(){
+ await buatPreview();
+ // Beri waktu browser menyelesaikan pemuatan foto sebelum membuka dialog cetak.
+ const imgs=[...document.querySelectorAll('#preview img')];
+ await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;})));
+ setTimeout(()=>window.print(),250);
+}
+function resetForm(){
+ if(!confirm('Hapus seluruh data yang sudah diisi?'))return;
+ document.querySelectorAll('input[type=text],input[type=date],textarea').forEach(x=>x.value='');
+ document.querySelectorAll('input[type=file]').forEach(x=>x.value='');
+ document.getElementById('items').innerHTML='';
+ itemCounter=0;
+ document.getElementById('preview').innerHTML='<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';
+}
+tambahItem();
+</script>
+</body>
+</html>
