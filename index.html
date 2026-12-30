@@ -27,8 +27,16 @@ textarea{min-height:75px;resize:vertical}
 .item{border:1px solid #d4d8dc;border-radius:8px;padding:13px;margin:12px 0;background:#fafbfc}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer}
-.primary{background:var(--red);color:white}.secondary{background:#e6e8ea;color:#20252b}.danger{background:#fee8e8;color:#a32620;padding:7px 10px;font-size:12px}
+.primary{background:var(--red);color:white}.secondary{background:#e6e8ea;color:#20252b}.success{background:#1f6f43;color:#fff}.danger{background:#fee8e8;color:#a32620;padding:7px 10px;font-size:12px}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.status-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#f8f9fa;border:1px solid #d7dade;border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:12.5px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#e6e8ea;color:#20252b}
+.badge.editing{background:#fff3cd;color:#7a5200;border:1px solid #f0d58c}
+.saved-list{display:flex;flex-direction:column;gap:9px}
+.saved-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid #d6dbe0;border-radius:8px;padding:11px 13px;background:#fafbfc}
+.saved-meta{font-size:12px;color:#52606d;margin-top:3px}
+.saved-actions{display:flex;flex-wrap:wrap;gap:6px}
+.saved-actions button{padding:7px 11px;font-size:12px}
 #preview{background:white;border:1px solid #cbd0d4;border-radius:8px;padding:18px;overflow-wrap:anywhere}
 
 /* Layout Laporan */
@@ -46,38 +54,15 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 .meta td:first-child{width:28%;font-weight:700;background:#f1f2f3}
 
 /* Grid Foto */
-.photo-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:6px;
-  width:100%;
-}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;width:100%}
 .photo-grid.cols-1{grid-template-columns:minmax(0,65%);justify-content:center}
 .photo-grid.cols-2{grid-template-columns:repeat(2,1fr)}
 .photo-grid.centered{justify-content:center}
-.photo-box{
-  border:1px solid #cfd4d8;
-  border-radius:4px;
-  background:#fff;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  aspect-ratio:4 / 3;
-}
+.photo-box{border:1px solid #cfd4d8;border-radius:4px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:4 / 3}
 .photo-box img{width:100%;height:100%;object-fit:contain;display:block}
 .briefing-grid .photo-box{aspect-ratio:16 / 10}
 
-.report-item{
-  padding:8px 0 10px;
-  margin:4px 0 8px;
-  border-bottom:1.5px solid #d7dadd;
-  display:flex;
-  flex-direction:column;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
+.report-item{padding:8px 0 10px;margin:4px 0 8px;border-bottom:1.5px solid #d7dadd;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
 .report-item:last-of-type{border-bottom:0}
 .report-item h4{margin:0 0 4px;font-size:13.5px;color:#17191b;flex:0 0 auto}
 .report-item p{font-size:12px;margin:5px 0 2px;flex:0 0 auto}
@@ -98,22 +83,10 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   .photo-grid.cols-1{grid-template-columns:1fr}
 }
 
-/* PENGATURAN CETAK A4: SELALU 2 HASIL PEMERIKSAAN PER LEMBAR */
-@page{
-  size:A4 portrait;
-  margin:10.5mm 11mm 10.5mm 11mm;
-}
+@page{size:A4 portrait;margin:10.5mm 11mm 10.5mm 11mm}
 @media print{
-  html,body{
-    width:100%;
-    margin:0!important;
-    padding:0!important;
-    background:#fff!important;
-    color:#111!important;
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-  }
-  header.app-head,.form-area,.actions,.no-print{display:none!important}
+  html,body{width:100%;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  header.app-head,.form-area,.storage-panel,.actions,.no-print{display:none!important}
   main{display:block;width:100%;max-width:none;margin:0;padding:0}
   .panel{border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;background:#fff!important}
   #preview{display:block;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;overflow:visible!important}
@@ -122,68 +95,21 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
   .section-tab{break-after:avoid;page-break-after:avoid;margin:0 0 2.5mm!important}
   .meta{break-inside:avoid;page-break-inside:avoid;margin:4mm 0 4mm}
   .meta td{padding:2.4mm 3mm;font-size:9.5pt}
-
-  .results-page{
-    display:block!important;
-    break-before:page!important;
-    page-break-before:always!important;
-  }
-  /* Tinggi pas 1 lembar A4 (297mm - 21mm margin = 276mm) */
-  .results-sheet{
-    display:flex!important;
-    flex-direction:column!important;
-    height:276mm!important;
-    max-height:276mm!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    overflow:hidden!important;
-    break-after:page!important;
-    page-break-after:always!important;
-  }
-  .results-sheet:last-child{
-    break-after:auto!important;
-    page-break-after:auto!important;
-  }
+  .results-page{display:block!important;break-before:page!important;page-break-before:always!important}
+  .results-sheet{display:flex!important;flex-direction:column!important;height:276mm!important;max-height:276mm!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
+  .results-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
   .results-sheet+.results-sheet{margin-top:0!important;padding-top:0!important;border-top:0!important}
-
-  .report-item{
-    flex:1 1 0!important;
-    min-height:0!important;
-    padding:1.8mm 0 2.4mm!important;
-    margin:0 0 1.8mm!important;
-    border-bottom:0.4mm solid #d1d5d8!important;
-    overflow:hidden!important;
-  }
+  .report-item{flex:1 1 0!important;min-height:0!important;padding:1.8mm 0 2.4mm!important;margin:0 0 1.8mm!important;border-bottom:0.4mm solid #d1d5d8!important;overflow:hidden!important}
   .report-item:last-of-type{border-bottom:0!important;margin-bottom:0!important}
   .report-item h4{font-size:10.5pt;margin:0 0 1mm}
   .report-item .result-text{font-size:9pt;line-height:1.3;max-height:14mm;overflow:hidden}
   .report-item p{font-size:8.8pt;margin:1.5mm 0 1mm}
-
-  .photo-grid{
-    flex:1 1 auto!important;
-    min-height:0!important;
-    gap:2mm!important;
-    margin-top:1mm!important;
-    grid-template-columns:repeat(3,1fr)!important;
-    grid-auto-rows:minmax(0,1fr)!important;
-    align-content:stretch!important;
-  }
+  .photo-grid{flex:1 1 auto!important;min-height:0!important;gap:2mm!important;margin-top:1mm!important;grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important}
   .photo-grid.cols-1{grid-template-columns:120mm!important;justify-content:center}
   .photo-grid.cols-2{grid-template-columns:repeat(2,1fr)!important}
-  .photo-box{
-    border:0.35mm solid #bfc4c8;
-    border-radius:1mm;
-    height:100%!important;
-    min-height:0!important;
-    aspect-ratio:auto!important;
-  }
+  .photo-box{border:0.35mm solid #bfc4c8;border-radius:1mm;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
   .briefing-grid{grid-auto-rows:58mm!important}
-  .notes-sheet{
-    break-before:page!important;
-    page-break-before:always!important;
-    padding-top:0!important;
-  }
+  .notes-sheet{break-before:page!important;page-break-before:always!important;padding-top:0!important}
   .report-section{border-top:0!important;margin-top:0!important}
   .report-footer{height:5mm;margin-top:2.5mm!important;break-inside:avoid}
 }
@@ -195,6 +121,20 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 <p>JAKARTA — BANDUNG HIGH SPEED RAILWAY • BNT KCIC</p>
 </header>
 <main>
+<section class="panel storage-panel">
+  <h2>Arsip Laporan Tersimpan (Tetap Ada Setelah Ditutup)</h2>
+  <div class="status-bar">
+    <div>
+      Status Form: <span id="editBadge" class="badge">Laporan Baru</span>
+      <span id="saveInfo" class="help" style="display:inline;margin-left:6px"></span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="secondary" onclick="buatLaporanBaru()">+ Laporan Baru</button>
+    </div>
+  </div>
+  <div id="savedList" class="saved-list"><p class="empty">Memuat arsip laporan...</p></div>
+</section>
+
 <div class="form-area">
 <section class="panel">
 <h2>Data Kegiatan</h2>
@@ -237,6 +177,8 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 </div>
 
 <div class="actions">
+<button class="success" type="button" onclick="simpanLaporan(false)">Simpan Laporan / Draf</button>
+<button class="secondary" type="button" onclick="simpanLaporan(true)">Simpan sebagai Baru</button>
 <button class="primary" type="button" onclick="buatPreview()">Preview Laporan</button>
 <button class="primary" type="button" onclick="cetakPDF()">Cetak / Simpan sebagai PDF (A4)</button>
 <button class="secondary" type="button" onclick="resetForm()">Reset Form</button>
@@ -249,58 +191,138 @@ button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:point
 </main>
 
 <script>
+const DB_NAME = 'bnt_kcic_reports_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'reports';
+const ACTIVE_KEY = 'bnt_kcic_active_report_id';
+
+let db = null;
+let currentReportId = null;
 let itemCounter = 0;
-let briefingPhotos = [];
-const itemPhotos = new Map();
-const compressedCache = new WeakMap();
+let briefingPhotos = []; // array of { dataUrl, name }
+const itemPhotos = new Map(); // itemId -> array of { dataUrl, name }
+const compressedCache = new Map();
 
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function loadImage(file){
+function openDB(){
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Gagal membaca gambar')); };
-    img.src = url;
+    if (db) return resolve(db);
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const database = e.target.result;
+      if (!database.objectStoreNames.contains(STORE_NAME)) {
+        const store = database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        store.createIndex('updatedAt', 'updatedAt', { unique: false });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = () => reject(req.error);
   });
 }
 
-async function compressImage(file){
-  if (compressedCache.has(file)) return compressedCache.get(file);
-  const task = (async () => {
-    if (!file.type.startsWith('image/')) return '';
-    try {
-      const img = await loadImage(file);
-      const maxSide = 1600;
-      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-      const w = Math.max(1, Math.round(img.naturalWidth * scale));
-      const h = Math.max(1, Math.round(img.naturalHeight * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      return canvas.toDataURL('image/jpeg', 0.85);
-    } catch (e) {
-      return await new Promise(resolve => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = () => resolve('');
-        r.readAsDataURL(file);
-      });
-    }
-  })();
-  compressedCache.set(file, task);
-  return task;
+async function dbPutReport(record){
+  const database = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
 }
 
-function addBriefingFiles(fileList){
-  for (const f of fileList) briefingPhotos.push(f);
+async function dbGetAllReports(){
+  const database = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess = () => {
+      const rows = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      resolve(rows);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbGetReport(id){
+  const database = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbDeleteReport(id){
+  const database = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).delete(id);
+    tx.oncomplete = () => resolve();
+    req.onerror = () => reject(tx.error);
+  });
+}
+
+function loadImageFromSrc(src){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Gagal membaca gambar'));
+    img.src = src;
+  });
+}
+
+function fileToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
+async function compressDataUrl(src){
+  if (!src) return '';
+  if (compressedCache.has(src)) return compressedCache.get(src);
+  try {
+    const img = await loadImageFromSrc(src);
+    const maxSide = 1600;
+    const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    const out = canvas.toDataURL('image/jpeg', 0.85);
+    compressedCache.set(src, out);
+    return out;
+  } catch (e) {
+    return src;
+  }
+}
+
+async function filesToPhotoObjects(fileList){
+  const list = [];
+  for (const f of fileList) {
+    if (!f.type.startsWith('image/')) continue;
+    const raw = await fileToDataUrl(f);
+    const compressed = await compressDataUrl(raw);
+    list.push({ dataUrl: compressed, name: f.name || 'foto.jpg' });
+  }
+  return list;
+}
+
+// Briefing photo handlers
+async function addBriefingFiles(fileList){
+  const objs = await filesToPhotoObjects(fileList);
+  briefingPhotos.push(...objs);
   renderBriefingThumbs();
 }
 function removeBriefingPhoto(idx){
@@ -311,21 +333,21 @@ function renderBriefingThumbs(){
   document.getElementById('briefing-count').textContent = briefingPhotos.length + ' foto';
   const box = document.getElementById('briefing-thumbs');
   box.innerHTML = '';
-  briefingPhotos.forEach((file, idx) => {
-    const url = URL.createObjectURL(file);
+  briefingPhotos.forEach((p, idx) => {
     const wrap = document.createElement('div');
     wrap.className = 'thumb-wrap';
-    wrap.innerHTML = `<img src="${url}" alt="Briefing"><button type="button" class="thumb-del" title="Hapus foto" onclick="removeBriefingPhoto(${idx})">×</button>`;
+    wrap.innerHTML = `<img src="${p.dataUrl}" alt="Briefing"><button type="button" class="thumb-del" title="Hapus foto" onclick="removeBriefingPhoto(${idx})">×</button>`;
     box.appendChild(wrap);
   });
 }
 document.getElementById('briefingGallery').addEventListener('change', e => { addBriefingFiles(e.target.files); e.target.value = ''; });
 document.getElementById('briefingCamera').addEventListener('change', e => { addBriefingFiles(e.target.files); e.target.value = ''; });
 
-function addItemFiles(id, fileList){
+// Item photo handlers
+async function addItemFiles(id, fileList){
   if (!itemPhotos.has(id)) itemPhotos.set(id, []);
-  const arr = itemPhotos.get(id);
-  for (const f of fileList) arr.push(f);
+  const objs = await filesToPhotoObjects(fileList);
+  itemPhotos.get(id).push(...objs);
   renderItemThumbs(id);
 }
 function removeItemPhoto(id, idx){
@@ -341,18 +363,17 @@ function renderItemThumbs(id){
   const box = document.getElementById('thumbs-' + id);
   if (!box) return;
   box.innerHTML = '';
-  arr.forEach((file, idx) => {
-    const url = URL.createObjectURL(file);
+  arr.forEach((p, idx) => {
     const wrap = document.createElement('div');
     wrap.className = 'thumb-wrap';
-    wrap.innerHTML = `<img src="${url}" alt="Item ${id}"><button type="button" class="thumb-del" title="Hapus foto" onclick="removeItemPhoto(${id}, ${idx})">×</button>`;
+    wrap.innerHTML = `<img src="${p.dataUrl}" alt="Item ${id}"><button type="button" class="thumb-del" title="Hapus foto" onclick="removeItemPhoto(${id}, ${idx})">×</button>`;
     box.appendChild(wrap);
   });
 }
 
-function tambahItem(){
+function tambahItem(initialHasil = '', initialPhotos = []){
   const id = ++itemCounter;
-  itemPhotos.set(id, []);
+  itemPhotos.set(id, [...initialPhotos]);
   const wrap = document.createElement('div');
   wrap.className = 'item';
   wrap.id = 'item-' + id;
@@ -363,7 +384,7 @@ function tambahItem(){
       <button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button>
     </div>
     <label>Hasil Pemeriksaan</label>
-    <textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
+    <textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut...">${esc(initialHasil)}</textarea>
     <label>Dokumentasi Foto (Tidak Terbatas)</label>
     <div class="photo-picker">
       <input type="file" id="gal-${id}" accept="image/*" multiple hidden>
@@ -379,6 +400,7 @@ function tambahItem(){
 
   wrap.querySelector('#gal-' + id).addEventListener('change', e => { addItemFiles(id, e.target.files); e.target.value = ''; });
   wrap.querySelector('#cam-' + id).addEventListener('change', e => { addItemFiles(id, e.target.files); e.target.value = ''; });
+  renderItemThumbs(id);
 }
 
 function hapusItem(id){
@@ -386,11 +408,159 @@ function hapusItem(id){
   document.getElementById('item-' + id)?.remove();
 }
 
-async function fotoHTML(files, extraClass = ''){
-  if (!files?.length) return '<p class="empty">Tidak ada dokumentasi foto.</p>';
-  const imgs = (await Promise.all([...files].map(compressImage))).filter(Boolean);
-  if (!imgs.length) return '<p class="empty">Tidak ada dokumentasi foto.</p>';
+function updateBadge(updatedAt = null){
+  const badge = document.getElementById('editBadge');
+  const info = document.getElementById('saveInfo');
+  if (currentReportId) {
+    badge.textContent = 'Mengedit Laporan Tersimpan';
+    badge.className = 'badge editing';
+    info.textContent = updatedAt ? 'Tersimpan: ' + new Date(updatedAt).toLocaleString('id-ID') : '';
+  } else {
+    badge.textContent = 'Laporan Baru';
+    badge.className = 'badge';
+    info.textContent = 'Belum masuk arsip';
+  }
+}
 
+function collectFormData(forceNewId = false){
+  const items = [...document.querySelectorAll('.item')].map(el => {
+    const id = Number(el.dataset.itemId);
+    return {
+      hasil: el.querySelector('.hasil-item').value,
+      photos: [...(itemPhotos.get(id) || [])]
+    };
+  });
+  const now = Date.now();
+  const id = (!forceNewId && currentReportId) ? currentReportId : ('rpt_' + now + '_' + Math.random().toString(36).slice(2, 7));
+  return {
+    id,
+    updatedAt: now,
+    judulTim: document.getElementById('judulTim').value,
+    briefingPhotos: [...briefingPhotos],
+    agenda: document.getElementById('agenda').value,
+    tanggal: document.getElementById('tanggal').value,
+    waktu: document.getElementById('waktu').value,
+    lokasi: document.getElementById('lokasi').value,
+    personil: document.getElementById('personil').value,
+    daftarItem: document.getElementById('daftarItem').value,
+    catatan: document.getElementById('catatan').value,
+    items
+  };
+}
+
+async function simpanLaporan(asNew = false){
+  try {
+    const record = collectFormData(asNew);
+    await dbPutReport(record);
+    currentReportId = record.id;
+    localStorage.setItem(ACTIVE_KEY, record.id);
+    updateBadge(record.updatedAt);
+    await renderSavedList();
+    alert(asNew ? 'Laporan berhasil disimpan sebagai arsip baru.' : 'Laporan berhasil disimpan.');
+  } catch (err) {
+    console.error(err);
+    alert('Gagal menyimpan laporan. Ruang penyimpanan browser mungkin penuh.');
+  }
+}
+
+async function muatLaporanKeForm(id){
+  const rec = await dbGetReport(id);
+  if (!rec) return;
+  currentReportId = rec.id;
+  localStorage.setItem(ACTIVE_KEY, rec.id);
+
+  document.getElementById('judulTim').value = rec.judulTim || '';
+  document.getElementById('agenda').value = rec.agenda || '';
+  document.getElementById('tanggal').value = rec.tanggal || '';
+  document.getElementById('waktu').value = rec.waktu || '';
+  document.getElementById('lokasi').value = rec.lokasi || '';
+  document.getElementById('personil').value = rec.personil || '';
+  document.getElementById('daftarItem').value = rec.daftarItem || '';
+  document.getElementById('catatan').value = rec.catatan || '';
+
+  briefingPhotos = [...(rec.briefingPhotos || [])];
+  renderBriefingThumbs();
+
+  document.getElementById('items').innerHTML = '';
+  itemPhotos.clear();
+  itemCounter = 0;
+
+  if (Array.isArray(rec.items) && rec.items.length) {
+    rec.items.forEach(it => tambahItem(it.hasil || '', it.photos || []));
+  } else {
+    tambahItem();
+  }
+
+  updateBadge(rec.updatedAt);
+  await buatPreview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function lihatPreviewArsip(id){
+  await muatLaporanKeForm(id);
+  document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function hapusArsip(id){
+  if (!confirm('Hapus laporan ini dari arsip tersimpan?')) return;
+  await dbDeleteReport(id);
+  if (currentReportId === id) {
+    currentReportId = null;
+    localStorage.removeItem(ACTIVE_KEY);
+    updateBadge();
+  }
+  await renderSavedList();
+}
+
+async function buatLaporanBaru(){
+  currentReportId = null;
+  localStorage.removeItem(ACTIVE_KEY);
+  document.querySelectorAll('input[type=text],input[type=date],textarea,select').forEach(x => x.value = '');
+  briefingPhotos = [];
+  itemPhotos.clear();
+  renderBriefingThumbs();
+  document.getElementById('items').innerHTML = '';
+  itemCounter = 0;
+  document.getElementById('preview').innerHTML = '<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';
+  tambahItem();
+  updateBadge();
+}
+
+async function renderSavedList(){
+  const listEl = document.getElementById('savedList');
+  try {
+    const rows = await dbGetAllReports();
+    if (!rows.length) {
+      listEl.innerHTML = '<p class="empty">Belum ada laporan tersimpan. Isi form lalu klik “Simpan Laporan / Draf”.</p>';
+      return;
+    }
+    listEl.innerHTML = rows.map(r => {
+      const itemCount = (r.items || []).length;
+      const photoCount = (r.briefingPhotos || []).length + (r.items || []).reduce((s, it) => s + (it.photos || []).length, 0);
+      const isCurrent = r.id === currentReportId;
+      return `<div class="saved-card">
+        <div>
+          <strong>${esc(r.judulTim || 'Tanpa Judul Tim')}</strong> ${isCurrent ? '<span class="badge editing">Sedang Diedit</span>' : ''}
+          <div class="saved-meta">
+            Tanggal: ${esc(r.tanggal || '-')} • Lokasi: ${esc(r.lokasi || '-')} • ${itemCount} hasil • ${photoCount} foto • Diupdate: ${new Date(r.updatedAt).toLocaleString('id-ID')}
+          </div>
+        </div>
+        <div class="saved-actions">
+          <button type="button" class="secondary" onclick="muatLaporanKeForm('${esc(r.id)}')">Edit</button>
+          <button type="button" class="primary" onclick="lihatPreviewArsip('${esc(r.id)}')">Preview</button>
+          <button type="button" class="danger" onclick="hapusArsip('${esc(r.id)}')">Hapus</button>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    listEl.innerHTML = '<p class="empty">Tidak dapat mengakses penyimpanan lokal.</p>';
+  }
+}
+
+function fotoHTML(photoObjs, extraClass = ''){
+  if (!photoObjs?.length) return '<p class="empty">Tidak ada dokumentasi foto.</p>';
+  const imgs = photoObjs.map(p => p.dataUrl).filter(Boolean);
+  if (!imgs.length) return '<p class="empty">Tidak ada dokumentasi foto.</p>';
   const colClass = imgs.length === 1 ? 'cols-1' : (imgs.length === 2 ? 'cols-2' : '');
   return `<div class="photo-grid ${colClass} ${extraClass}">` +
     imgs.map(src => `<div class="photo-box"><img src="${src}" alt="Dokumentasi pemeriksaan" loading="eager"></div>`).join('') +
@@ -405,7 +575,7 @@ function tanggalID(value){
 
 async function buatPreview(){
   const judul = document.getElementById('judulTim').value.trim();
-  const briefing = await fotoHTML(briefingPhotos, 'briefing-grid centered');
+  const briefing = fotoHTML(briefingPhotos, 'briefing-grid centered');
   const catatanText = document.getElementById('catatan').value.trim();
 
   let out = `<div class="report-page">
@@ -437,24 +607,18 @@ async function buatPreview(){
     </div>`;
   } else {
     for (let i = 0; i < items.length; i++) {
-      if (i % 2 === 0) {
-        out += `<div class="results-sheet"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
-      }
+      if (i % 2 === 0) out += `<div class="results-sheet"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
       const el = items[i];
       const itemId = Number(el.dataset.itemId);
       const hasil = el.querySelector('.hasil-item').value.trim();
       const photos = itemPhotos.get(itemId) || [];
-
       out += `<div class="report-item">
         <h4>Hasil Pemeriksaan ${i + 1}</h4>
         <div class="result-text">${esc(hasil || '-').replace(/\n/g,'<br>')}</div>
         <p><strong>Dokumentasi Foto (${photos.length}):</strong></p>
-        ${await fotoHTML(photos)}
+        ${fotoHTML(photos)}
       </div>`;
-
-      if (i % 2 === 1 || i === items.length - 1) {
-        out += `<div class="report-footer"></div></div>`;
-      }
+      if (i % 2 === 1 || i === items.length - 1) out += `<div class="report-footer"></div></div>`;
     }
   }
 
@@ -484,19 +648,25 @@ async function cetakPDF(){
   }
 }
 
-function resetForm(){
-  if (!confirm('Hapus seluruh data yang sudah diisi?')) return;
-  document.querySelectorAll('input[type=text],input[type=date],textarea,select').forEach(x => x.value = '');
-  briefingPhotos = [];
-  itemPhotos.clear();
-  renderBriefingThumbs();
-  document.getElementById('items').innerHTML = '';
-  itemCounter = 0;
-  document.getElementById('preview').innerHTML = '<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';
-  tambahItem();
+async function resetForm(){
+  if (!confirm('Hapus seluruh data yang sudah diisi pada form ini? (Arsip tersimpan tidak akan terhapus)')) return;
+  await buatLaporanBaru();
 }
 
-tambahItem();
+(async function init(){
+  await openDB();
+  await renderSavedList();
+  const activeId = localStorage.getItem(ACTIVE_KEY);
+  if (activeId) {
+    const rec = await dbGetReport(activeId);
+    if (rec) {
+      await muatLaporanKeForm(activeId);
+      return;
+    }
+  }
+  tambahItem();
+  updateBadge();
+})();
 </script>
 </body>
 </html>
