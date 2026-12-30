@@ -50,6 +50,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
 .report-section{margin:15px 0}
 .report-section h3{font-size:14px;color:var(--navy);border-bottom:1px solid #cbd5df;padding-bottom:5px}
 .photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photo-grid.centered{justify-content:center;text-align:center}
 .photo-grid img{width:180px;height:130px;object-fit:cover;border:1px solid #ccd5de;border-radius:4px}
 .report-item{border:1px solid #ccd5de;padding:10px;margin:10px 0;break-inside:avoid}
 .report-item h4{margin:0 0 7px;color:var(--navy)}
@@ -129,19 +130,29 @@ function tambahItem(){
  wrap.innerHTML=`<div class="item-head"><strong>Item Pemeriksaan ${id}</strong><button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button></div>
  <label>Nama / Objek Item</label><input type="text" class="nama-item" placeholder="Contoh: Kondisi bearing pad">
  <label>Hasil Pemeriksaan</label><textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
- <label>Dokumentasi Foto Item ${id}</label><input type="file" class="foto-item" accept="image/*" multiple>
- <div class="help">Foto yang dipilih hanya akan ditampilkan pada item pemeriksaan ini.</div>`;
+ <label>Dokumentasi Foto Item ${id}</label>
+ <div class="photo-inputs"><input type="file" class="foto-item" accept="image/*" multiple></div>
+ <button type="button" class="secondary add-photo" onclick="tambahFoto(${id})">+ Tambah Pilihan Foto</button>
+ <div class="help">Bisa menambahkan foto berkali-kali. Semua foto pada item ini akan digabung dan tetap terpisah dari item lainnya.</div>`;
  document.getElementById('items').appendChild(wrap);
 }
 function hapusItem(id){document.getElementById('item-'+id)?.remove();}
-async function fotoHTML(files){
+function tambahFoto(id){
+ const holder=document.querySelector('#item-'+id+' .photo-inputs');
+ if(!holder)return;
+ const input=document.createElement('input');
+ input.type='file';input.accept='image/*';input.multiple=true;input.className='foto-item';
+ input.style.marginTop='8px';
+ holder.appendChild(input);
+}
+async function fotoHTML(files, centered=false){
  if(!files||!files.length)return '<p class="empty">Tidak ada dokumentasi foto.</p>';
  const imgs=await Promise.all([...files].map(bacaFoto));
- return '<div class="photo-grid">'+imgs.filter(Boolean).map(src=>`<img src="${src}" alt="Dokumentasi pemeriksaan">`).join('')+'</div>';
+ return '<div class="photo-grid'+(centered?' centered':'')+'">'+imgs.filter(Boolean).map(src=>`<img src="${src}" alt="Dokumentasi pemeriksaan">`).join('')+'</div>';
 }
 async function buatPreview(){
  const judul= document.getElementById('judulTim').value.trim();
- const briefing=await fotoHTML(fotoBriefing.files);
+ const briefing=await fotoHTML(fotoBriefing.files,true);
  const tanggalRaw=document.getElementById('tanggal').value;
  const tanggal=tanggalRaw?new Date(tanggalRaw+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):'';
  let out=`<div class="report-title"><h2>LAPORAN KEGIATAN PEMERIKSAAN</h2><strong>${esc(judul||'Judul Tim belum diisi')}</strong></div>
@@ -153,15 +164,17 @@ async function buatPreview(){
  <tr><td>Personil Bertugas</td><td>${esc(document.getElementById('personil').value||'-').replace(/\n/g,'<br>')}</td></tr>
  <tr><td>Item Pemeriksaan</td><td>${esc(document.getElementById('daftarItem').value||'-').replace(/\n/g,'<br>')}</td></tr>
  </table>
- <div class="report-section"><h3>Hasil Pemeriksaan</h3>`;
+ <div class="results-page"><div class="report-section"><h3>Hasil Pemeriksaan</h3>`;
  const items=[...document.querySelectorAll('.item')];
  if(!items.length)out+='<p class="empty">Belum ada item pemeriksaan.</p>';
  for(let i=0;i<items.length;i++){
   const el=items[i],nama=el.querySelector('.nama-item').value.trim(),hasil=el.querySelector('.hasil-item').value.trim();
-  const photos=await fotoHTML(el.querySelector('.foto-item').files);
+  const allPhotoInputs=[...el.querySelectorAll('.foto-item')];
+  const allPhotos=allPhotoInputs.flatMap(input=>[...input.files]);
+  const photos=await fotoHTML(allPhotos);
   out+=`<div class="report-item"><h4>${i+1}. ${esc(nama||'Item Pemeriksaan')}</h4><div>${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${photos}</div>`;
  }
- out+=`</div><div class="report-section"><h3>Catatan</h3><div>${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div>`;
+ out+=`</div><div class="report-section"><h3>Catatan</h3><div>${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div></div>`;
  document.getElementById('preview').innerHTML=out;
 }
 async function cetakPDF(){
