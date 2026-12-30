@@ -18,7 +18,7 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
 input[type=text],input[type=date],textarea{width:100%;padding:11px;border:1px solid #bdc4ca;border-radius:6px;background:#fff;font:inherit}
 textarea{min-height:75px;resize:vertical}
 input[type=file]{width:100%;font-size:13px;margin-top:6px}
-.help{font-size:11px;color:#69747d;margin-top:5px;line-height:1.45}
+.photo-picker{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.help{font-size:11px;color:#69747d;margin-top:5px;line-height:1.45}
 .item{border:1px solid #d4d8dc;border-radius:8px;padding:13px;margin:12px 0;background:#fafbfc}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:pointer}
@@ -87,8 +87,14 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:point
 <section class="panel">
 <h2>Data Kegiatan</h2>
 <label>Judul Tim</label><input id="judulTim" type="text" placeholder="Contoh: Tim 1 - Pemeriksaan Jembatan">
-<label>Dokumentasi Briefing</label><input id="fotoBriefing" type="file" accept="image/*" multiple>
-<div class="help">Pilih satu atau beberapa foto briefing. Foto tampil di bawah judul tim pada laporan.</div>
+<label>Dokumentasi Briefing</label>
+<div id="briefing-photo-inputs" class="photo-picker">
+ <input id="fotoBriefing" class="briefing-file" type="file" accept="image/*" multiple hidden>
+ <input class="briefing-file" type="file" accept="image/*" capture="environment" hidden>
+ <button type="button" class="secondary" onclick="this.parentElement.querySelector('input:not([capture])').click()">Pilih dari Galeri</button>
+ <button type="button" class="secondary" onclick="this.parentElement.querySelector('input[capture]').click()">Ambil Foto</button>
+</div>
+<div class="help">Pilih foto dari galeri atau ambil foto langsung menggunakan kamera HP.</div>
 <label>Agenda</label><input id="agenda" type="text" placeholder="Agenda kegiatan pemeriksaan">
 <label>Hari/Tanggal</label><input id="tanggal" type="date">
 <label>Lokasi</label><input id="lokasi" type="text" placeholder="Lokasi pemeriksaan">
@@ -135,9 +141,13 @@ function tambahItem(){
  const id=++itemCounter,wrap=document.createElement('div');
  wrap.className='item';wrap.id='item-'+id;
  wrap.innerHTML=`<div class="item-head"><strong>Item Pemeriksaan ${id}</strong><button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button></div>
- <label>Nama / Objek Item</label><input type="text" class="nama-item" placeholder="Contoh: Kondisi bearing pad">
  <label>Hasil Pemeriksaan</label><textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
- <label>Dokumentasi Foto Item ${id}</label><div class="photo-inputs"><input type="file" class="foto-item" accept="image/*" multiple></div>
+ <label>Dokumentasi Foto Item ${id}</label><div class="photo-inputs photo-picker">
+  <input type="file" class="foto-item" accept="image/*" multiple hidden>
+  <input type="file" class="foto-item" accept="image/*" capture="environment" hidden>
+  <button type="button" class="secondary" onclick="this.parentElement.querySelector('input:not([capture])').click()">Pilih dari Galeri</button>
+  <button type="button" class="secondary" onclick="this.parentElement.querySelector('input[capture]').click()">Ambil Foto</button>
+ </div>
  <button type="button" class="secondary" onclick="tambahFoto(${id})">+ Tambah Pilihan Foto</button>
  <div class="help">Semua foto pada item ini akan dicetak bersama item terkait.</div>`;
  document.getElementById('items').appendChild(wrap);
@@ -145,7 +155,11 @@ function tambahItem(){
 function hapusItem(id){document.getElementById('item-'+id)?.remove();}
 function tambahFoto(id){
  const holder=document.querySelector('#item-'+id+' .photo-inputs');if(!holder)return;
- const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;input.className='foto-item';input.style.marginTop='8px';holder.appendChild(input);
+ const gallery=document.createElement('input');gallery.type='file';gallery.accept='image/*';gallery.multiple=true;gallery.className='foto-item';gallery.hidden=true;
+ const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.className='foto-item';camera.hidden=true;
+ const g=document.createElement('button');g.type='button';g.className='secondary';g.textContent='Pilih dari Galeri';g.onclick=()=>gallery.click();
+ const c=document.createElement('button');c.type='button';c.className='secondary';c.textContent='Ambil Foto';c.onclick=()=>camera.click();
+ holder.append(gallery,camera,g,c);
 }
 async function fotoHTML(files,centered=false){
  if(!files?.length)return '<p class="empty">Tidak ada dokumentasi foto.</p>';
@@ -155,9 +169,10 @@ async function fotoHTML(files,centered=false){
 function tanggalID(value){if(!value)return '-';const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});}
 async function buatPreview(){
  const judul=document.getElementById('judulTim').value.trim();
- const briefing=await fotoHTML(fotoBriefing.files,true);
+ const briefingFiles=[...document.querySelectorAll("#briefing-photo-inputs input[type=file]")].flatMap(input=>[...input.files]);
+ const briefing=await fotoHTML(briefingFiles,true);
  let out=`<div class="report-page">
- <div class="brand-banner"><div class="brand-row"><div><span class="kcic-mark"></span><span class="kcic-word">KCIC</span></div><div class="brand-divider"></div><div><div class="whoosh-word">Whoosh</div><div class="brand-caption">JAKARTA — BANDUNG HIGH SPEED RAILWAY</div></div></div><div class="red-swoosh"></div></div>
+ <div class="brand-banner"><div class="red-swoosh"></div></div>
  <div class="report-title"><h2>LAPORAN KEGIATAN PEMERIKSAAN</h2><strong>${esc(judul||'Judul Tim belum diisi')}</strong></div>
  <div class="section-tab"><span>Dokumentasi Briefing</span></div>${briefing}
  <table class="meta">
@@ -172,9 +187,9 @@ async function buatPreview(){
  const items=[...document.querySelectorAll('.item')];
  if(!items.length)out+='<p class="empty">Belum ada item pemeriksaan.</p>';
  for(let i=0;i<items.length;i++){
-  const el=items[i],nama=el.querySelector('.nama-item').value.trim(),hasil=el.querySelector('.hasil-item').value.trim();
+  const el=items[i],hasil=el.querySelector('.hasil-item').value.trim();
   const photos=[...el.querySelectorAll('.foto-item')].flatMap(input=>[...input.files]);
-  out+=`<div class="report-item"><h4>${i+1}. ${esc(nama||'Item Pemeriksaan')}</h4><div class="result-text">${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${await fotoHTML(photos)}</div>`;
+  out+=`<div class="report-item"><h4>Hasil Pemeriksaan ${i+1}</h4><div class="result-text">${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${await fotoHTML(photos)}</div>`;
  }
  out+=`<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div><div class="report-footer"></div></div>`;
  document.getElementById('preview').innerHTML=out;
