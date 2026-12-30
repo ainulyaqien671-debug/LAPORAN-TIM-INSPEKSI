@@ -3,196 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aplikasi Laporan Pemeriksaan</title>
+<title>Aplikasi Laporan Pemeriksaan BNT KCIC</title>
 <style>
-:root{--navy:#20252b;--blue:#c9152b;--bg:#eef0f2;--line:#d2d5d9}
+:root{--red:#d7192d;--dark:#20252b;--gray:#aeb4ba;--line:#cbd0d4;--soft:#f3f4f5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#1d2935}
-header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#17191d 0%,#34383e 52%,#555b62 100%);color:white;padding:28px 16px 24px;text-align:center;border-bottom:5px solid #c9152b}
-header:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 115%,#0a1824 0 22%,transparent 22.5%),linear-gradient(165deg,transparent 0 58%,#183b50 58.2% 60%,transparent 60.2%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0b 47px 49px,transparent 50px 94px)}
-.header-kicker{font-size:10px;letter-spacing:3px;font-weight:700;color:#ffffff;margin-bottom:7px}
-header h1{font-size:22px;letter-spacing:1px;margin:0 0 6px;text-shadow:0 2px 8px #0008}
-header p{font-size:12px;margin:0;opacity:.9}
-.hero-scene{max-width:760px;height:92px;margin:17px auto 0;position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(#d9dde1 0%,#f4f5f6 62%,#737980 63%,#34383e 100%);border:1px solid #ffffff88}
-.hero-scene .tunnel{position:absolute;left:5%;bottom:13px;width:39%;height:66px;border-radius:55% 55% 0 0;background:#25292e;border:8px solid #92979d;border-bottom:0;box-shadow:inset 0 0 0 4px #111418}
-.hero-scene .tunnel:after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:45px;background:linear-gradient(90deg,#111418,#555b62,#111418);border-radius:50% 50% 0 0}
-.hero-scene .bridge{position:absolute;right:0;bottom:22px;width:55%;height:8px;background:#aeb3b8;box-shadow:0 5px 0 #34383e}
-.hero-scene .bridge:before,.hero-scene .bridge:after{content:"";position:absolute;bottom:-22px;width:7px;height:22px;background:#aeb3b8}
-.hero-scene .bridge:before{left:18%}.hero-scene .bridge:after{right:18%}
-.hero-scene .train{position:absolute;right:10%;bottom:31px;width:43%;height:25px;background:linear-gradient(#ffffff 0 54%,#c9152b 55% 72%,#34383e 73%);border-radius:18px 8px 4px 4px;box-shadow:0 3px 6px #102b3a99}
-.hero-scene .train:before{content:"";position:absolute;right:0;top:3px;width:28px;height:14px;background:#34383e;border-radius:3px 8px 3px 3px}
-.hero-scene .train:after{content:"";position:absolute;left:12%;bottom:4px;width:65%;height:5px;background:repeating-linear-gradient(90deg,#292d32 0 13px,transparent 13px 22px)}
-.hero-scene .scene-label{position:absolute;left:12px;top:9px;color:#20252b;font-size:9px;font-weight:800;letter-spacing:1.5px}
-@media(max-width:480px){.hero-scene{height:78px}.hero-scene .tunnel{height:55px}.hero-scene .train{width:48%;right:5%}}
-main{max-width:900px;margin:18px auto;padding:0 12px}
-.panel{background:linear-gradient(145deg,#fff 0%,#f7f8f9 100%);border:1px solid var(--line);border-top:3px solid #c9152b;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #102a4310}
-h2{font-size:17px;color:var(--navy);margin:0 0 14px}
-.panel h2:before{content:"";display:inline-block;width:5px;height:17px;background:#c9152b;border-radius:3px;margin-right:9px;vertical-align:-3px}
-label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
-input[type=text],input[type=date],textarea{width:100%;padding:11px;border:1px solid #bdc9d4;border-radius:7px;font:inherit;background:#fff}
+body{margin:0;background:#eef0f2;color:#20252b;font-family:Arial,Helvetica,sans-serif}
+header.app-head{background:linear-gradient(120deg,#20252b,#4b5158);color:#fff;text-align:center;padding:24px 15px;border-bottom:5px solid var(--red)}
+.app-head h1{font-size:21px;margin:0 0 7px;letter-spacing:.5px}
+.app-head p{font-size:12px;margin:0}
+main{max-width:920px;margin:18px auto;padding:0 12px}
+.panel{background:#fff;border:1px solid #d7dade;border-top:3px solid var(--red);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #0000000b}
+h2{font-size:17px;margin:0 0 14px;color:var(--dark)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;padding:11px;border:1px solid #bdc4ca;border-radius:6px;background:#fff;font:inherit}
 textarea{min-height:75px;resize:vertical}
 input[type=file]{width:100%;font-size:13px;margin-top:6px}
-.help{font-size:11px;color:#657586;margin-top:5px}
-.item{border:1px solid var(--line);border-radius:9px;padding:13px;margin:12px 0;background:#fbfcfd}
+.help{font-size:11px;color:#69747d;margin-top:5px;line-height:1.45}
+.item{border:1px solid #d4d8dc;border-radius:8px;padding:13px;margin:12px 0;background:#fafbfc}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item-head strong{color:var(--navy)}
 button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:pointer}
-.primary{background:var(--blue);color:white}
-.secondary{background:#e5e7e9;color:var(--navy)}
-.danger{background:#fee8e7;color:#a32620;padding:7px 10px;font-size:12px}
+.primary{background:var(--red);color:white}.secondary{background:#e6e8ea;color:#20252b}.danger{background:#fee8e8;color:#a32620;padding:7px 10px;font-size:12px}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
-#preview{background:white;border:1px solid #cbd5df;border-radius:8px;padding:22px;overflow-wrap:anywhere}
-.report-title{text-align:center;border-bottom:2px solid #c9152b;padding-bottom:12px;margin-bottom:16px}
-.report-title h2{font-size:20px;margin:0 0 5px}
+#preview{background:white;border:1px solid #cbd0d4;border-radius:8px;padding:20px;overflow-wrap:anywhere}
+.report-page{background:#fff;color:#17191b}
+.brand-banner{position:relative;overflow:hidden;min-height:108px;padding:15px 18px 22px;background:linear-gradient(130deg,#fff 0 38%,#e9ecef 38.2%,#d9dde0 48%,#fff 48.2%);border-bottom:8px solid var(--red)}
+.brand-row{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.kcic-word{font-size:27px;font-weight:900;letter-spacing:-1.5px;color:#111}
+.kcic-mark{display:inline-block;width:64px;height:15px;border-top:5px solid var(--red);border-radius:60% 50% 0 0;transform:skewX(-25deg);margin-right:7px}
+.brand-divider{height:35px;border-left:2px solid #333}
+.whoosh-word{font-size:26px;font-weight:900;font-style:italic;color:var(--red)}
+.brand-caption{font-size:8px;letter-spacing:2px;font-weight:700;color:#555;margin-top:5px}
+.red-swoosh{position:absolute;left:-2%;right:-2%;bottom:3px;height:18px;background:var(--red);transform:skewY(3deg);border-top:4px solid #bfc4c8}
+.report-title{text-align:center;padding:17px 10px 12px;border-bottom:3px solid var(--red);margin:0 0 15px}
+.report-title h2{font-size:20px;letter-spacing:.2px;margin:0 0 5px;color:#111}
+.report-title strong{font-size:14px}
+.section-tab{display:flex;align-items:center;gap:12px;margin:14px 0 10px;min-height:31px;background:linear-gradient(90deg,#e7e9eb,#f7f8f9);border-bottom:1px solid #d5d8da}
+.section-tab span{display:inline-block;background:var(--red);color:white;font-weight:700;font-size:14px;padding:7px 14px;min-width:205px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.section-tab:after{content:"";height:22px;width:30px;background:var(--red);transform:skewX(-35deg);margin-left:-10px}
 .meta{width:100%;border-collapse:collapse;margin:10px 0 16px}
-.meta td{border:1px solid #cbd5df;padding:8px;font-size:13px;vertical-align:top}
-.meta td:first-child{width:30%;font-weight:bold;background:#f4f7fa}
-.report-section{margin:15px 0}
-.report-section h3{font-size:14px;color:var(--navy);padding-bottom:5px}
-.photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.photo-grid.centered{justify-content:center;text-align:center}
-.photo-grid img{width:180px;height:130px;object-fit:cover;border:1px solid #ccd5de;border-radius:4px}
-.report-item{padding:10px 0;margin:10px 0;break-inside:avoid}
-.report-item h4{margin:0 0 7px;color:var(--navy)}
+.meta td{border:1px solid #bfc4c8;padding:7px 9px;font-size:12px;vertical-align:top;line-height:1.35}
+.meta td:first-child{width:30%;font-weight:700;background:#f1f2f3}
+.report-section{margin:12px 0}
+.photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:flex-start}
+.photo-grid.centered{justify-content:center}
+.photo-grid img{width:calc(50% - 4px);height:155px;object-fit:contain;border:1px solid #d1d5d8;border-radius:3px;background:#fff}
+.report-item{padding:9px 0 12px;margin:9px 0;border-bottom:1px solid #d7dadd;break-inside:avoid;page-break-inside:avoid}
+.report-item h4{margin:0 0 6px;font-size:13px;color:#17191b}
+.report-item p{font-size:12px;margin:8px 0 4px}
+.report-item .result-text{font-size:12px;line-height:1.45}
+.report-section h3{font-size:13px;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid #cfd3d6}
+.results-page{break-before:page;page-break-before:always;padding-top:0}
+.results-page .section-tab{margin-top:0}
+.report-footer{height:28px;margin-top:22px;background:linear-gradient(176deg,transparent 0 25%,#aeb4ba 26% 42%,var(--red) 43% 75%,#25292d 76%);opacity:.95}
 .empty{color:#718096;font-style:italic;font-size:12px}
+@media(max-width:520px){main{padding:0 8px}.brand-banner{min-height:90px}.kcic-word{font-size:22px}.whoosh-word{font-size:21px}.meta td{font-size:11px}.photo-grid img{height:125px}}
+@page{size:A4 portrait;margin:12mm 13mm 13mm}
 @media print{
- @page{size:A4 portrait;margin:15mm}
- body{background:white;color:#000}
- header,.form-area,.actions,.no-print{display:none!important}
- main{max-width:none;margin:0;padding:0}
- .panel{border:0;box-shadow:none;padding:0;margin:0}
- #preview{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;padding:0;overflow:visible}
- .results-page{display:block!important;break-before:page!important;page-break-before:always!important;margin-top:0!important;padding-top:0!important}
- .results-page>.report-section:first-child{margin-top:0!important}
- .photo-grid img{width:48%;height:auto;max-height:90mm;object-fit:contain;border:0;border-radius:0}
- .report-item{break-inside:avoid;border:0!important}
- .report-section h3{border:0!important}
+ html,body{width:100%;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ header.app-head,.form-area,.actions,.no-print{display:none!important}
+ main{display:block;width:100%;max-width:none;margin:0;padding:0}
+ .panel{border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;background:#fff!important}
+ #preview{display:block;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+ .brand-banner{break-inside:avoid;page-break-inside:avoid;min-height:90px}
+ .report-title{break-after:avoid;page-break-after:avoid}
+ .section-tab{break-after:avoid;page-break-after:avoid}
+ .meta{break-inside:avoid;page-break-inside:avoid}
+ .results-page{display:block!important;break-before:page!important;page-break-before:always!important;margin:0!important;padding:0!important}
+ .results-page>.section-tab:first-child{margin-top:0!important}
+ .photo-grid{gap:6px}
+ .photo-grid img{width:calc(50% - 3px);height:65mm;max-height:65mm;object-fit:contain;border:1px solid #d1d5d8;border-radius:2px}
+ .report-item{break-inside:avoid;page-break-inside:avoid}
+ .report-footer{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<header>
- <h1>APLIKASI LAPORAN PEMERIKSAAN</h1>
- <div class="header-kicker">JAKARTA — BANDUNG HIGH SPEED RAILWAY</div>
- <p>Formulir dokumentasi kegiatan dan hasil pemeriksaan</p>
- <div class="hero-scene" aria-label="Ilustrasi kereta cepat melintasi jembatan dan terowongan">
-  <span class="scene-label">BRIDGE • TUNNEL • WHOOSH</span>
-  <div class="tunnel"></div><div class="bridge"></div><div class="train"></div>
- </div>
+<header class="app-head">
+<h1>APLIKASI LAPORAN PEMERIKSAAN</h1>
+<p>JAKARTA — BANDUNG HIGH SPEED RAILWAY • BNT KCIC</p>
 </header>
 <main>
- <div class="form-area">
-  <section class="panel">
-   <h2>Data Kegiatan</h2>
-   <label>Judul Tim</label>
-   <input id="judulTim" type="text" placeholder="Contoh: Tim 1 - Pemeriksaan Jembatan">
-   <label>Dokumentasi Briefing</label>
-   <input id="fotoBriefing" type="file" accept="image/*" multiple>
-   <div class="help">Pilih satu atau beberapa foto briefing. Foto akan tampil di bawah judul tim pada laporan.</div>
-   <label>Agenda</label>
-   <input id="agenda" type="text" placeholder="Agenda kegiatan pemeriksaan">
-   <label>Hari/Tanggal</label>
-   <input id="tanggal" type="date">
-   <label>Lokasi</label>
-   <input id="lokasi" type="text" placeholder="Lokasi pemeriksaan">
-   <label>Personil Bertugas</label>
-   <textarea id="personil" placeholder="Nama personil, jabatan, atau pembagian tugas"></textarea>
-   <label>Item Pemeriksaan</label>
-   <textarea id="daftarItem" placeholder="Tuliskan item/objek yang akan diperiksa, misalnya:\n1. Kondisi box girder\n2. Kondisi bearing pad\n3. Kondisi pagar pengaman"></textarea>
-   <div class="help">Daftar objek atau bagian yang menjadi lingkup pemeriksaan kegiatan.</div>
-  </section>
-  <section class="panel">
-   <h2>Hasil Pemeriksaan</h2>
-   <div id="items"></div>
-   <button class="secondary" type="button" onclick="tambahItem()">+ Tambah Hasil Pemeriksaan</button>
-   <div class="help">Isi hasil pemeriksaan dan unggah dokumentasi foto secara terpisah untuk setiap hasil.</div>
-  </section>
-  <section class="panel">
-   <h2>Catatan</h2>
-   <textarea id="catatan" placeholder="Tulis catatan tambahan..."></textarea>
-  </section>
- </div>
- <div class="actions">
-  <button class="primary" type="button" onclick="buatPreview()">Preview Laporan</button>
-  <button class="primary" type="button" onclick="cetakPDF()">Cetak / Simpan sebagai PDF (A4)</button>
-  <button class="secondary" type="button" onclick="resetForm()">Reset Form</button>
- </div>
- <section class="panel">
-  <h2 class="no-print">Preview Laporan</h2>
-  <div id="preview"><p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p></div>
- </section>
+<div class="form-area">
+<section class="panel">
+<h2>Data Kegiatan</h2>
+<label>Judul Tim</label><input id="judulTim" type="text" placeholder="Contoh: Tim 1 - Pemeriksaan Jembatan">
+<label>Dokumentasi Briefing</label><input id="fotoBriefing" type="file" accept="image/*" multiple>
+<div class="help">Pilih satu atau beberapa foto briefing. Foto tampil di bawah judul tim pada laporan.</div>
+<label>Agenda</label><input id="agenda" type="text" placeholder="Agenda kegiatan pemeriksaan">
+<label>Hari/Tanggal</label><input id="tanggal" type="date">
+<label>Lokasi</label><input id="lokasi" type="text" placeholder="Lokasi pemeriksaan">
+<label>Personil Bertugas</label><textarea id="personil" placeholder="Nama personil, jabatan, atau pembagian tugas"></textarea>
+<label>Item Pemeriksaan</label><textarea id="daftarItem" placeholder="Tuliskan item/objek yang akan diperiksa"></textarea>
+</section>
+<section class="panel">
+<h2>Hasil Pemeriksaan</h2><div id="items"></div>
+<button class="secondary" type="button" onclick="tambahItem()">+ Tambah Hasil Pemeriksaan</button>
+<div class="help">Setiap hasil pemeriksaan dapat memiliki beberapa dokumentasi foto.</div>
+</section>
+<section class="panel"><h2>Catatan</h2><textarea id="catatan" placeholder="Tulis catatan tambahan..."></textarea></section>
+</div>
+<div class="actions">
+<button class="primary" type="button" onclick="buatPreview()">Preview Laporan</button>
+<button class="primary" type="button" onclick="cetakPDF()">Cetak / Simpan sebagai PDF (A4)</button>
+<button class="secondary" type="button" onclick="resetForm()">Reset Form</button>
+</div>
+<section class="panel"><h2 class="no-print">Preview Laporan</h2><div id="preview"><p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p></div></section>
 </main>
 <script>
 let itemCounter=0;
+const compressedCache=new WeakMap();
 const fotoBriefing=document.getElementById('fotoBriefing');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function bacaFoto(file){return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve('');r.readAsDataURL(file);});}
+function loadImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Gagal membaca gambar'))};img.src=url;});}
+async function compressImage(file){
+ if(compressedCache.has(file))return compressedCache.get(file);
+ const task=(async()=>{
+  if(!file.type.startsWith('image/'))return '';
+  try{
+   const img=await loadImage(file);
+   const maxSide=1800,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+   const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+   return canvas.toDataURL('image/jpeg',0.84);
+  }catch(e){return await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve('');r.readAsDataURL(file);});}
+ })();
+ compressedCache.set(file,task);return task;
+}
 function tambahItem(){
- const id=++itemCounter, wrap=document.createElement('div');
+ const id=++itemCounter,wrap=document.createElement('div');
  wrap.className='item';wrap.id='item-'+id;
- wrap.innerHTML=`<div class="item-head"><strong>Hasil Pemeriksaan ${id}</strong><button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button></div>
- <label>Uraian Hasil Pemeriksaan</label><textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
- <label>Dokumentasi Foto Item ${id}</label>
- <div class="photo-inputs"><input type="file" class="foto-item" accept="image/*" multiple></div>
- <button type="button" class="secondary add-photo" onclick="tambahFoto(${id})">+ Tambah Pilihan Foto</button>
- <div class="help">Bisa menambahkan foto berkali-kali. Semua foto pada item ini akan digabung dan tetap terpisah dari item lainnya.</div>`;
+ wrap.innerHTML=`<div class="item-head"><strong>Item Pemeriksaan ${id}</strong><button type="button" class="danger" onclick="hapusItem(${id})">Hapus Item</button></div>
+ <label>Nama / Objek Item</label><input type="text" class="nama-item" placeholder="Contoh: Kondisi bearing pad">
+ <label>Hasil Pemeriksaan</label><textarea class="hasil-item" placeholder="Uraikan hasil pemeriksaan, kondisi, lokasi detail, dan tindak lanjut..."></textarea>
+ <label>Dokumentasi Foto Item ${id}</label><div class="photo-inputs"><input type="file" class="foto-item" accept="image/*" multiple></div>
+ <button type="button" class="secondary" onclick="tambahFoto(${id})">+ Tambah Pilihan Foto</button>
+ <div class="help">Semua foto pada item ini akan dicetak bersama item terkait.</div>`;
  document.getElementById('items').appendChild(wrap);
 }
 function hapusItem(id){document.getElementById('item-'+id)?.remove();}
 function tambahFoto(id){
- const holder=document.querySelector('#item-'+id+' .photo-inputs');
- if(!holder)return;
- const input=document.createElement('input');
- input.type='file';input.accept='image/*';input.multiple=true;input.className='foto-item';
- input.style.marginTop='8px';
- holder.appendChild(input);
+ const holder=document.querySelector('#item-'+id+' .photo-inputs');if(!holder)return;
+ const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;input.className='foto-item';input.style.marginTop='8px';holder.appendChild(input);
 }
-async function fotoHTML(files, centered=false){
- if(!files||!files.length)return '<p class="empty">Tidak ada dokumentasi foto.</p>';
- const imgs=await Promise.all([...files].map(bacaFoto));
- return '<div class="photo-grid'+(centered?' centered':'')+'">'+imgs.filter(Boolean).map(src=>`<img src="${src}" alt="Dokumentasi pemeriksaan">`).join('')+'</div>';
+async function fotoHTML(files,centered=false){
+ if(!files?.length)return '<p class="empty">Tidak ada dokumentasi foto.</p>';
+ const imgs=await Promise.all([...files].map(compressImage));
+ return '<div class="photo-grid'+(centered?' centered':'')+'">'+imgs.filter(Boolean).map((src,i)=>`<img src="${src}" alt="Dokumentasi pemeriksaan" loading="eager">`).join('')+'</div>';
 }
+function tanggalID(value){if(!value)return '-';const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});}
 async function buatPreview(){
- const judul= document.getElementById('judulTim').value.trim();
+ const judul=document.getElementById('judulTim').value.trim();
  const briefing=await fotoHTML(fotoBriefing.files,true);
- const tanggalRaw=document.getElementById('tanggal').value;
- const tanggal=tanggalRaw?new Date(tanggalRaw+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):'';
- let out=`<div class="report-title"><h2>LAPORAN KEGIATAN PEMERIKSAAN</h2><strong>${esc(judul||'Judul Tim belum diisi')}</strong></div>
- <div class="report-section"><h3>Dokumentasi Briefing</h3>${briefing}</div>
+ let out=`<div class="report-page">
+ <div class="brand-banner"><div class="brand-row"><div><span class="kcic-mark"></span><span class="kcic-word">KCIC</span></div><div class="brand-divider"></div><div><div class="whoosh-word">Whoosh</div><div class="brand-caption">JAKARTA — BANDUNG HIGH SPEED RAILWAY</div></div></div><div class="red-swoosh"></div></div>
+ <div class="report-title"><h2>LAPORAN KEGIATAN PEMERIKSAAN</h2><strong>${esc(judul||'Judul Tim belum diisi')}</strong></div>
+ <div class="section-tab"><span>Dokumentasi Briefing</span></div>${briefing}
  <table class="meta">
  <tr><td>Agenda</td><td>${esc(document.getElementById('agenda').value||'-')}</td></tr>
- <tr><td>Hari/Tanggal</td><td>${esc(tanggal||'-')}</td></tr>
+ <tr><td>Hari/Tanggal</td><td>${esc(tanggalID(document.getElementById('tanggal').value))}</td></tr>
  <tr><td>Lokasi</td><td>${esc(document.getElementById('lokasi').value||'-')}</td></tr>
  <tr><td>Personil Bertugas</td><td>${esc(document.getElementById('personil').value||'-').replace(/\n/g,'<br>')}</td></tr>
  <tr><td>Item Pemeriksaan</td><td>${esc(document.getElementById('daftarItem').value||'-').replace(/\n/g,'<br>')}</td></tr>
  </table>
- <div class="results-page"><div class="report-section"><h3>Hasil Pemeriksaan</h3>`;
+ <div class="report-footer"></div></div>
+ <div class="report-page results-page"><div class="section-tab"><span>Hasil Pemeriksaan</span></div>`;
  const items=[...document.querySelectorAll('.item')];
  if(!items.length)out+='<p class="empty">Belum ada item pemeriksaan.</p>';
  for(let i=0;i<items.length;i++){
-  const el=items[i],hasil=el.querySelector('.hasil-item').value.trim();
-  const allPhotoInputs=[...el.querySelectorAll('.foto-item')];
-  const allPhotos=allPhotoInputs.flatMap(input=>[...input.files]);
-  const photos=await fotoHTML(allPhotos);
-  out+=`<div class="report-item"><h4>Hasil Pemeriksaan ${i+1}</h4><div>${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${photos}</div>`;
+  const el=items[i],nama=el.querySelector('.nama-item').value.trim(),hasil=el.querySelector('.hasil-item').value.trim();
+  const photos=[...el.querySelectorAll('.foto-item')].flatMap(input=>[...input.files]);
+  out+=`<div class="report-item"><h4>${i+1}. ${esc(nama||'Item Pemeriksaan')}</h4><div class="result-text">${esc(hasil||'-').replace(/\n/g,'<br>')}</div><p><strong>Dokumentasi Foto:</strong></p>${await fotoHTML(photos)}</div>`;
  }
- out+=`</div><div class="report-section"><h3>Catatan</h3><div>${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div></div>`;
+ out+=`<div class="report-section"><h3>Catatan</h3><div class="result-text">${esc(document.getElementById('catatan').value||'-').replace(/\n/g,'<br>')}</div></div><div class="report-footer"></div></div>`;
  document.getElementById('preview').innerHTML=out;
 }
 async function cetakPDF(){
- await buatPreview();
- // Beri waktu browser menyelesaikan pemuatan foto sebelum membuka dialog cetak.
- const imgs=[...document.querySelectorAll('#preview img')];
- await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;})));
- setTimeout(()=>window.print(),250);
+ const btn=[...document.querySelectorAll('.actions button')].find(b=>b.textContent.includes('Cetak'));
+ if(btn){btn.disabled=true;btn.textContent='Menyiapkan PDF...';}
+ try{
+  await buatPreview();
+  const imgs=[...document.querySelectorAll('#preview img')];
+  await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;})));
+  await new Promise(resolve=>setTimeout(resolve,350));
+  window.print();
+ }finally{if(btn){btn.disabled=false;btn.textContent='Cetak / Simpan sebagai PDF (A4)';}}
 }
 function resetForm(){
  if(!confirm('Hapus seluruh data yang sudah diisi?'))return;
  document.querySelectorAll('input[type=text],input[type=date],textarea').forEach(x=>x.value='');
  document.querySelectorAll('input[type=file]').forEach(x=>x.value='');
- document.getElementById('items').innerHTML='';
- itemCounter=0;
- document.getElementById('preview').innerHTML='<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';
+ document.getElementById('items').innerHTML='';itemCounter=0;
+ document.getElementById('preview').innerHTML='<p class="empty">Isi formulir, lalu tekan “Preview Laporan”.</p>';tambahItem();
 }
 tambahItem();
 </script>
