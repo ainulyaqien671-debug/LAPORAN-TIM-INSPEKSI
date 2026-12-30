@@ -3,293 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamiya Mini 4WD 2D Physics Simulator (B-MAX & Side Damper)</title>
+    <title>Mini 4WD Simulator - Damper & B-MAX</title>
     <style>
-        :root {
-            --bg-dark: #12161f;
-            --panel-bg: #1b2230;
-            --border: #2e3a52;
-            --accent: #e63946;
-            --accent-blue: #4ea8de;
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --success: #2ec4b6;
-            --warning: #ffbe0b;
-        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #121212; color: #f0f0f0; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #ff3b30; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        p.subtitle { color: #aaa; margin-top: 0; margin-bottom: 20px; font-size: 0.9rem; }
+        .container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1100px; width: 100%; }
+        
+        /* Panel Tuning */
+        .panel { background: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; flex: 1; min-width: 300px; }
+        .panel h2 { margin-top: 0; font-size: 1.2rem; border-bottom: 2px solid #ff3b30; padding-bottom: 8px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 0.85rem; color: #ccc; margin-bottom: 4px; }
+        select, input[type="range"] { width: 100%; padding: 8px; background: #2c2c2c; color: white; border: 1px solid #444; border-radius: 5px; }
+        .val-display { float: right; color: #4cd964; font-weight: bold; }
+        
+        button { width: 100%; padding: 12px; background: #ff3b30; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        button:hover { background: #d63026; }
+        button.reset { background: #444; margin-top: 8px; }
+        button.reset:hover { background: #555; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: var(--bg-dark); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-
-        /* Header */
-        header {
-            background: var(--panel-bg);
-            border-bottom: 2px solid var(--accent);
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        header h1 { font-size: 1.2rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
-        header h1 span { background: var(--accent); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
-
-        /* Layout */
-        .main-container { display: flex; flex: 1; overflow: hidden; }
-
-        /* Sidebar Garage */
-        .garage {
-            width: 340px;
-            background: var(--panel-bg);
-            border-right: 1px solid var(--border);
-            padding: 15px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .section-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            color: var(--accent-blue);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 4px;
-            margin-top: 4px;
-            font-weight: bold;
-        }
-        .control-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
-        .control-row { display: flex; gap: 8px; }
-        .control-row > * { flex: 1; }
-        label { color: var(--text-muted); }
-        select, input[type="number"] {
-            background: var(--bg-dark);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 6px;
-            border-radius: 4px;
-            font-size: 0.82rem;
-        }
-        input[type="range"] { width: 100%; accent-color: var(--accent); }
-        .range-val { color: var(--warning); font-weight: bold; float: right; }
-
-        .rule-badge {
-            font-size: 0.72rem;
-            background: rgba(78, 168, 222, 0.15);
-            border: 1px solid var(--accent-blue);
-            padding: 6px 8px;
-            border-radius: 4px;
-            line-height: 1.3;
-        }
-
-        /* Stats Box */
-        .specs-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--bg-dark);
-            padding: 8px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            font-size: 0.78rem;
-        }
-        .spec-item span { display: block; color: var(--text-muted); font-size: 0.7rem; }
-        .spec-item strong { color: var(--success); }
-
-        /* Buttons */
-        .btn-group { display: flex; gap: 8px; margin-top: 6px; }
-        button {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
-        #btnStart { background: var(--success); color: #000; }
-        #btnStart:hover { background: #26a69a; }
-        #btnReset { background: var(--border); color: var(--text); }
-        #btnReset:hover { background: #3e4e6d; }
-
-        /* Simulation Viewport */
-        .viewport {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            gap: 12px;
-            position: relative;
-        }
-
-        /* Telemetry Bar */
-        .telemetry {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            background: var(--panel-bg);
-            padding: 10px 15px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-        }
-        .tel-box { text-align: center; }
-        .tel-box .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
-        .tel-box .value { font-size: 1.2rem; font-weight: bold; font-variant-numeric: tabular-nums; }
-        .tel-box .unit { font-size: 0.75rem; color: var(--accent-blue); }
-
-        /* Canvas Container */
-        .canvas-wrap {
-            flex: 1;
-            position: relative;
-            background: #0d1117;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        canvas { width: 100%; height: 100%; display: block; }
-
-        /* Status Overlay */
-        #statusBanner {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(18, 22, 31, 0.92);
-            border: 2px solid var(--accent);
-            padding: 20px 30px;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-            z-index: 10;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            max-width: 80%;
-        }
-        #statusBanner h2 { font-size: 1.6rem; margin-bottom: 8px; }
-        #statusBanner p { font-size: 0.95rem; color: var(--text); margin-bottom: 12px; }
-        #statusBanner.finish { border-color: var(--success); }
-        #statusBanner.finish h2 { color: var(--success); }
-        #statusBanner.co h2 { color: var(--accent); }
-
-        .legend {
-            display: flex;
-            gap: 15px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            padding: 4px 10px;
-            background: var(--panel-bg);
-            border-radius: 4px;
-            justify-content: center;
-        }
-        .legend-item { display: flex; align-items: center; gap: 5px; }
-        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        /* Area Simulasi & Canvas */
+        .sim-area { flex: 2; min-width: 350px; display: flex; flex-direction: column; gap: 15px; }
+        canvas { background: #181818; border: 2px solid #333; border-radius: 10px; width: 100%; height: 280px; }
+        
+        /* Telemetri & Log */
+        .telemetry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .stat-box { background: #1e1e1e; padding: 12px; border-radius: 8px; border: 1px solid #333; text-align: center; }
+        .stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+        .stat-val { font-size: 1.3rem; font-weight: bold; color: #fff; margin-top: 4px; }
+        
+        .log-box { background: #181818; border: 1px solid #333; border-radius: 8px; padding: 12px; height: 140px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; }
+        .log-info { color: #ccc; }
+        .log-warn { color: #ffcc00; }
+        .log-danger { color: #ff3b30; font-weight: bold; }
+        .log-success { color: #4cd964; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>MINI 4WD 2D SIMULATOR <span>ID REG: B-MAX & SIDE DAMPER</span></h1>
-    <div style="font-size: 0.8rem; color: var(--text-muted);">3-Lane Official Style Test Track</div>
-</header>
+    <h1>Mini 4WD Simulator</h1>
+    <p class="subtitle">Simulasi Fisika & Settingan Kelas Side Damper vs B-MAX</p>
 
-<div class="main-container">
-    <!-- GARAGE / SETUP PANEL -->
-    <aside class="garage">
-        <div class="section-title">1. Kelas & Regulasi</div>
-        <div class="control-group">
-            <select id="raceClass">
-                <option value="bmax">B-MAX (Basic-MAX)</option>
-                <option value="damper">Damper Class (Side Damper)</option>
-            </select>
-            <div class="rule-badge" id="ruleDesc">
-                <strong>B-MAX:</strong> No-cut chassis, wajib body asli (ABS/plastik), tanpa lem permanen pada bagian bergerak. Semua part terpasang dengan baut.
-            </div>
-        </div>
-
-        <div class="section-title">2. Sasis & Penggerak</div>
-        <div class="control-row">
-            <div class="control-group">
-                <label>Sasis</label>
-                <select id="chassis">
-                    <option value="MA">MA (Midship Aero)</option>
-                    <option value="MS">MS (Midship Pro)</option>
-                    <option value="AR">AR (Aero)</option>
-                    <option value="FMA">FM-A (Front Motor)</option>
-                    <option value="S2">Super-II</option>
-                    <option value="VZ">VZ (Compact)</option>
+    <div class="container">
+        <!-- Panel Garage / Tuning -->
+        <div class="panel">
+            <h2>Garage & Setting</h2>
+            
+            <div class="form-group">
+                <label>Kelas Regulasi</label>
+                <select id="regClass" onchange="updateClassRules()">
+                    <option value="damper">Side Damper (STO Basic)</option>
+                    <option value="bmax">B-MAX (No-Cut / Body Plastik)</option>
                 </select>
             </div>
-            <div class="control-group">
+
+            <div class="form-group">
+                <label>Sasis (Chassis)</label>
+                <select id="chassis">
+                    <option value="fma">FM-A (Front Motor - Stabil di Lompatan)</option>
+                    <option value="ma">MA (Midship - Akselerasi & Top Speed Seimbang)</option>
+                    <option value="vz">VZ (Ringan & Lincah di Tikungan)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Dinamo (Motor)</label>
+                <select id="motor">
+                    <option value="torque">Torque-Tuned 2 (Torsi Tinggi, RPM Rendah)</option>
+                    <option value="atomic">Atomic-Tuned 2 (Seimbang)</option>
+                    <option value="hyper" selected>Hyper-Dash 3 (Kencang, Butuh Rem Bagus)</option>
+                    <option value="mach">Mach-Dash Pro (Sangat Kencang, Rawan CO)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
                 <label>Gear Ratio</label>
                 <select id="gear">
-                    <option value="3.5">3.5:1 (Speed)</option>
-                    <option value="3.7">3.7:1 (Balanced)</option>
-                    <option value="4.0">4.0:1 (Accel)</option>
-                    <option value="4.2">4.2:1 (Torque)</option>
-                    <option value="5.0">5.0:1 (Heavy)</option>
+                    <option value="4.2">4.2:1 (Akselerasi Cepat)</option>
+                    <option value="3.7">3.7:1 (Seimbang)</option>
+                    <option value="3.5" selected>3.5:1 (Top Speed Tinggi)</option>
                 </select>
             </div>
-        </div>
 
-        <div class="control-group">
-            <label>Dinamo (Motor)</label>
-            <select id="motor">
-                <option value="torque2">Torque-Tuned 2</option>
-                <option value="atomic2">Atomic-Tuned 2</option>
-                <option value="rev2">Rev-Tuned 2</option>
-                <option value="lightdash">Light-Dash</option>
-                <option value="hyperdash3" selected>Hyper-Dash 3</option>
-                <option value="machdash">Mach-Dash Pro (MS/MA)</option>
-                <option value="powerdash">Power-Dash</option>
-                <option value="sprintdash">Sprint-Dash</option>
-            </select>
-        </div>
-
-        <div class="section-title">3. Ban & Velg</div>
-        <div class="control-row">
-            <div class="control-group">
-                <label>Diameter Ban</label>
-                <select id="tireDia">
-                    <option value="24">Small (24mm)</option>
-                    <option value="26" selected>Medium (26mm)</option>
-                    <option value="31">Large (31mm)</option>
-                </select>
+            <div class="form-group">
+                <label>Berat Mass Damper <span class="val-display" id="damperVal">12g</span></label>
+                <input type="range" id="damperWeight" min="0" max="30" value="12" oninput="document.getElementById('damperVal').innerText = this.value + 'g'">
             </div>
-            <div class="control-group">
-                <label>Kompon</label>
-                <select id="tireCompound">
-                    <option value="sh">Super Hard</option>
-                    <option value="lf">Low Friction</option>
-                    <option value="hard" selected>Hard</option>
-                    <option value="sponge">Reston / Sponge</option>
-                </select>
+
+            <div class="form-group">
+                <label>Ketebalan Rem (Brake Sponge) <span class="val-display" id="brakeVal">2.0mm</span></label>
+                <input type="range" id="brakeThickness" min="0" max="4" step="0.5" value="2.0" oninput="document.getElementById('brakeVal').innerText = parseFloat(this.value).toFixed(1) + 'mm'">
             </div>
+
+            <button onclick="startRace()">MULAI BALAPAN (3 LAP)</button>
+            <button class="reset" onclick="resetSim()">Reset Lintasan</button>
         </div>
 
-        <div class="section-title">4. Mass Damper (Gram)</div>
-        <div class="control-group">
-            <label>Depan <span class="range-val" id="valFront">4g</span></label>
-            <input type="range" id="damperFront" min="0" max="16" step="2" value="4">
-        </div>
-        <div class="control-group">
-            <label>Tengah / Samping (Side) <span class="range-val" id="valSide">12g</span></label>
-            <input type="range" id="damperSide" min="0" max="24" step="2" value="12">
-        </div>
-        <div class="control-group">
-            <label>Belakang <span class="range-val" id="valRear">8g</span></label>
-            <input type="range" id="damperRear" min="0" max="20" step="2" value="8">
-        </div>
+        <!-- Area Visual & Telemetri -->
+        <div class="sim-area">
+            <canvas id="trackCanvas" width="700" height="280"></canvas>
 
-        <div class="section-title">5. Roller & Rem (Brake)</div>
-        <div class="control-row">
-            <div class="control-group">
-                <label>Ukuran Roller</label>
-                <select id="rollerSize">
-                    <option value="13">13mm</option>
-                    <option value="17">17mm</option>
-                    <option value="19" selected>19mm</option>
-                </select>
+            <div class="telemetry">
+                <div class="stat-box">
+                    <div class="stat-label">Kecepatan</div>
+                    <div class="stat-val" id="speedDisp">0.0 m/s</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Lap</div>
+                    <div class="stat-val" id="lapDisp">0 / 3</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Waktu</div>
+                    <div class="stat-val" id="timeDisp">0.00 dtk</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Baterai</div>
+                    <div class="stat-val" id="battDisp">100%</div>
+                </div>
             </div>
-            <div class="control-group">
-                <label>Brake Sponge</label>
-                
+
+            <div class="log-box" id="logBox">
+                <div class="log-info">Siap di garis start. Atur settingan di sebelah kiri lalu tekan Mulai Balapan.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('trackCanvas');
+        const ctx = canvas.getContext('2d');
+        const logBox = document.getElementById('logBox');
+
+        // Database Komponen
+        const SPECS = {
+            motors: {
+                torque: { name: "Torque-Tuned 2", maxSpeed: 6.2, accel: 4.5, drain: 0.04 },
+                atomic: { name: "Atomic-Tuned 2", maxSpeed: 7.0, accel: 4.2, drain: 0.05 },
+                hyper:  { name: "Hyper-Dash 3", maxSpeed: 8.6, accel: 4.8, drain: 0.08 },
+                mach:   { name: "Mach-Dash Pro", maxSpeed: 9.8, accel: 5.2, drain: 0.11 }
+            },
+            chassis: {
+                fma: { name: "FM-A", baseWeight: 105, jumpStability: 1.25, cornerSpeed: 0.95 },
+                ma:  { name: "MA",   baseWeight: 110, jumpStability: 1.10, cornerSpeed: 1.00 },
+                vz:  { name: "VZ",   baseWeight: 95,  jumpStability: 0.90, cornerSpeed: 1.12 }
+            }
+        };
+
+        // Definisi Lintasan Tampak Samping (1 Lap = 700px)
+        // Tipe: straight, slope_up, tabletop, slope_down, corner, lc (lane changer)
+        const TRACK_SEGMENTS = [
+            { start: 0,   end: 120, type: 'straight',   yStart: 220, yEnd: 220, label: 'Start / Straight' },
+            { start: 120, end: 200, type: 'slope_up',   yStart: 220, yEnd: 140, label: 'Tanjakan (Slope)' },
+            { start: 200, end: 300, type: 'tabletop',   yStart: 140, yEnd: 140, label: 'Table Top' },
+            { start: 300, end: 380, type: 'slope_down', yStart: 140, yEnd: 220, label: 'Turunan & Landing' },
+            { start: 380, end: 500, type: 'corner',     yStart: 220, yEnd: 220, label: 'Tikungan Tajam' },
+            { start: 500, end: 600, type: 'lc',         yStart: 220, yEnd: 220, label: 'Lane Changer (LC)' },
+            { start: 600, end: 700, type: 'straight',   yStart: 220, yEnd: 220, label: 'Finish Straight' }
+        ];
+
+        let simState = {
+            running: false,
+            x: 20,
+            y: 220,
+            vy: 0, // Kecepatan vertikal (lompat)
+            isAirborne: false,
+            speed: 0,
+            lap: 1,
+            time: 0,
+            battery: 100,
+            crashed: false,
+            crashReason: ""
+        };
+
+        let animId;
+
+        function addLog(msg, type = 'log-info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerText = `[${simState.time.toFixed(2)}s] ${msg}`;
+            logBox.appendChild(div);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function updateClassRules() {
+            const reg = document.getElementById('regClass').value;
+            const damperInput = document.getElementById('damperWeight');
+            if (reg === 'bmax') {
+                // B-MAX body plastik lebih berat bawaannya, penempatan damper terbatas
+                if (damperInput.value > 20) {
+                    damperInput.value = 20;
+                    document.getElementById('damperVal').innerText = '20g';
+                }
+                damperInput.max = 20;
+            } else {
+                damperInput.max = 30;
+            }
+        }
+
